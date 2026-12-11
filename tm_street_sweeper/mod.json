@@ -1,0 +1,13 @@
+{
+	"id": "tm_street_sweeper",
+	"name": "TM Street Sweeper",
+	"version": "1.0.0",
+	"author": "T",
+	"description": "Adds the Street Sweeper: a shotgun with more damage, a 12-shell magazine and a faster pump. You get one (plus 24 shells) when you spawn in, if you don't already have it.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"requires_features": ["items", "weapons", "ui"],
+	"tags": ["Weapons"]
+}

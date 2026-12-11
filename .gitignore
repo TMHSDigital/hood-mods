@@ -1,0 +1,29 @@
+# Nothing from the game may be committed: no packs, compiled or exported
+# game resources, or anything extracted/decompiled from HOOD.pck.
+*.pck
+*.gdc
+*.res
+*.tres
+*.tscn
+*.scn
+*.ctex
+*.import
+*.remap
+.godot/
+decompiled/
+extracted/
+x/
+scratch/
+scratchpad/
+gdcheck/
+
+# Build output (release zips are attached to GitHub releases, not committed)
+dist/
+*.zip
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
