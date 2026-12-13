@@ -1,0 +1,13 @@
+{
+	"id": "tm_arsenal",
+	"name": "TM Arsenal",
+	"version": "1.0.0",
+	"author": "T",
+	"description": "Adds two upgraded guns: the Corner Piece (a pistol with a double mag, more damage and a faster trigger) and the Block Party (a drum-fed rifle with double the rounds and a bit more punch). As host or in single player you get each one you don't already own when you spawn in. Co-op clients don't get them automatically. The settings card turns each gift on or off.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"requires_features": ["items", "weapons", "ui"],
+	"tags": ["Weapons"]
+}

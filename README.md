@@ -1,6 +1,6 @@
 # HOOD Mods by TM
 
-Two small mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), built for the game's own mod loader (game 0.14.38, mod API 1).
+Three small mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), built for the game's own mod loader (game 0.14.38, mod API 1).
 
 > Unofficial fan mods. HOOD and everything in it belong to AOZ. This repository contains only original files: no game files, scripts or assets from `HOOD.pck` are included.
 
@@ -8,6 +8,7 @@ Two small mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), bui
 | --- | --- | --- |
 | [`tm_graffiti`](tm_graffiti/) | client (visual only) | Replaces the `tuffd` community graffiti with a bright, drippy **TM** tag. It shows on the walls of Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool. |
 | [`tm_street_sweeper`](tm_street_sweeper/) | gameplay | Adds the **Street Sweeper**, a shotgun variant with 40 damage per pellet (base 25), a 12-shell magazine (base 6) and a faster pump (0.7 s, base 0.95 s). When you spawn in as host or in single player, you get one plus 24 shells, unless you already have one. Its settings card in the MODS window turns the gift off or sets the shell count (0 to 60). |
+| [`tm_arsenal`](tm_arsenal/) | gameplay | Adds two upgraded guns. The **Corner Piece** is a pistol with 1.25x damage, a double magazine and a 20% faster trigger. The **Block Party** is a drum-fed rifle with 1.15x damage, a double magazine and a 10% slower rate. Stats are multipliers on the game's own pistol and rifle. When you spawn in as host or in single player, you get each one you don't already own (pistol with 36 rounds, rifle with 60). The settings card turns each gift on or off. |
 
 ## Install
 
@@ -15,7 +16,7 @@ Two small mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), bui
    `%APPDATA%\Godot\app_userdata\HOOD\mods\`. The title screen's **MODS > OPEN MODS FOLDER** button opens this folder.
 2. Start HOOD, open **MODS** and turn the mod on.
 3. If the game asks you to restart, restart. TM Graffiti replaces a game file, so it needs a restart.
-4. TM Street Sweeper runs code, so the game asks you to allow it the first time.
+4. TM Street Sweeper and TM Arsenal run code, so the game asks you to allow each one the first time.
 
 If a mod doesn't load, the reason shows in the MODS window and in `%APPDATA%\Godot\app_userdata\HOOD\mods_log.txt`.
 
@@ -23,11 +24,13 @@ To uninstall a mod, delete its folder.
 
 ### Co-op
 
-`tm_street_sweeper` is a gameplay mod: everyone in a session needs it turned on, and the lobby checks this. Only the host gets the gun automatically, so only the host's gift settings matter. They are saved in `%APPDATA%\Godot\app_userdata\HOOD\mod_settings\tm_street_sweeper.cfg`. `tm_graffiti` is client-only and only changes your own screen.
+`tm_street_sweeper` is a gameplay mod: everyone in a session needs it turned on, and the lobby checks this. Only the host gets the gun automatically, so only the host's gift settings matter. They are saved in `%APPDATA%\Godot\app_userdata\HOOD\mod_settings\tm_street_sweeper.cfg`. `tm_arsenal` works the same way, with its settings in `tm_arsenal.cfg`. `tm_graffiti` is client-only and only changes your own screen.
 
 ### Known limitation
 
-The game's animated first-person arms only work for its own guns (pistol, shotgun, rifle). In first person, the Street Sweeper shows the held shotgun model rather than the animated shotgun arms. It fires, reloads and uses ammo exactly like a shotgun with the stats above.
+The game's animated first-person arms only work for its own guns (pistol, shotgun, rifle). In first person, the Street Sweeper shows the held shotgun model rather than the animated shotgun arms. It fires, reloads and uses ammo exactly like a shotgun with the stats above. The Arsenal's Corner Piece and Block Party work the same way: they show the held pistol and rifle models in first person.
+
+TM Arsenal derives from the game's `pistol` and `rifle` items. If a game update renames either one, that weapon doesn't load: the MODS window shows an error toast naming it, the other weapon still works, and the reason is in `mods_log.txt`.
 
 ## Rebuilding the graffiti image
 
@@ -52,7 +55,7 @@ This checks each `mod.json` against the loader's rules (below), that `tuffd.png`
 python -m unittest discover -s tests
 ```
 
-This runs everything under `tests/` with the standard library's `unittest`: packaging and checker tests, plus the Street Sweeper tests. The Street Sweeper tests run `main.gd` in headless Godot against a fake `hood` API, take about 30 seconds, and are skipped if `godot` (4.x) is not on PATH (set `GODOT` to point at it otherwise). To run one file, use, for example, `python -m unittest discover -s tests -p test_package.py`.
+This runs everything under `tests/` with the standard library's `unittest`: packaging and checker tests, plus the Street Sweeper and Arsenal tests. Those run each mod's `main.gd` in headless Godot against a fake `hood` API, take about 30 seconds each, and are skipped if `godot` (4.x) is not on PATH (set `GODOT` to point at it otherwise). To run one file, use, for example, `python -m unittest discover -s tests -p test_package.py`.
 
 ## Releasing
 
