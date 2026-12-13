@@ -38,6 +38,18 @@ python tools/make_tag.py tm_graffiti/replace/assets/Community/Graffiti/tuffd.png
 
 The script needs the Impact font (`C:/Windows/Fonts/impact.ttf`). Its output must stay 1024x1024, the size of the image it replaces.
 
+## Releasing
+
+```
+python tools/package.py
+```
+
+This builds `dist/<id>-<version>.zip` for each mod (the version comes from its `mod.json`). Each zip holds the mod folder with only its git-tracked files, so players can drop it straight into the mods folder. The script refuses to build a mod that has uncommitted changes, an `id` that differs from its folder name, or files the game never allows (`override.cfg`, `project.godot`, native libraries). `dist/` is git-ignored. Attach the zips to a GitHub release, for example:
+
+```
+gh release create v1.0.0 dist/*.zip --title "v1.0.0"
+```
+
 ## HOOD's mod format (0.14.38), in short
 
 These notes are from studying the game's built-in loader. They are not official documentation.
