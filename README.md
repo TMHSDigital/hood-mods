@@ -1,12 +1,13 @@
 # HOOD Mods by TM
 
-Three small mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), built for the game's own mod loader (game 0.14.38, mod API 1).
+Four small mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), built for the game's own mod loader (game 0.14.38, mod API 1).
 
 > Unofficial fan mods. HOOD and everything in it belong to AOZ. This repository contains only original files: no game files, scripts or assets from `HOOD.pck` are included.
 
 | Mod | Kind | What it does |
 | --- | --- | --- |
 | [`tm_graffiti`](tm_graffiti/) | client (visual only) | Replaces the `tuffd` community graffiti with a bright, drippy **TM** tag. It shows on the walls of Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool. |
+| [`tm_graffiti_chrome`](tm_graffiti_chrome/) | client (visual only) | The same TM tag in **chrome**: a silver fill, hot-magenta drips and a deep purple shadow, in the same places. It's an alternative to `tm_graffiti`: turn on only one of the two, because both replace the same image. |
 | [`tm_street_sweeper`](tm_street_sweeper/) | gameplay | Adds the **Street Sweeper**, a shotgun variant with 40 damage per pellet (base 25), a 12-shell magazine (base 6) and a faster pump (0.7 s, base 0.95 s). When you spawn in as host or in single player, you get one plus 24 shells, unless you already have one. Its settings card in the MODS window turns the gift off or sets the shell count (0 to 60). |
 | [`tm_arsenal`](tm_arsenal/) | gameplay | Adds two upgraded guns. The **Corner Piece** is a pistol with 1.25x damage, a double magazine and a 20% faster trigger. The **Block Party** is a drum-fed rifle with 1.15x damage, a double magazine and a 10% slower rate. Stats are multipliers on the game's own pistol and rifle. When you spawn in as host or in single player, you get each one you don't already own (pistol with 36 rounds, rifle with 60). The settings card turns each gift on or off. |
 
@@ -15,7 +16,7 @@ Three small mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), b
 1. Copy a mod's folder (for example `tm_graffiti/`) into
    `%APPDATA%\Godot\app_userdata\HOOD\mods\`. The title screen's **MODS > OPEN MODS FOLDER** button opens this folder.
 2. Start HOOD, open **MODS** and turn the mod on.
-3. If the game asks you to restart, restart. TM Graffiti replaces a game file, so it needs a restart.
+3. If the game asks you to restart, restart. The graffiti mods replace a game file, so they need a restart. Turn on only one graffiti mod at a time.
 4. TM Street Sweeper and TM Arsenal run code, so the game asks you to allow each one the first time.
 
 If a mod doesn't load, the reason shows in the MODS window and in `%APPDATA%\Godot\app_userdata\HOOD\mods_log.txt`.
@@ -32,14 +33,15 @@ The game's animated first-person arms only work for its own guns (pistol, shotgu
 
 TM Arsenal derives from the game's `pistol` and `rifle` items. If a game update renames either one, that weapon doesn't load: the MODS window shows an error toast naming it, the other weapon still works, and the reason is in `mods_log.txt`.
 
-## Rebuilding the graffiti image
+## Rebuilding the graffiti images
 
 ```
 pip install pillow
 python tools/make_tag.py tm_graffiti/replace/assets/Community/Graffiti/tuffd.png
+python tools/make_tag.py tm_graffiti_chrome/replace/assets/Community/Graffiti/tuffd.png --style chrome
 ```
 
-The script needs the Impact font. By default it reads `C:/Windows/Fonts/impact.ttf`; elsewhere, pass the font's path with `--font /path/to/impact.ttf`. Its output must stay 1024x1024, the size of the image it replaces.
+`--style` picks the colours (`classic`, the default, or `chrome`). The shape, drips and speckle are the same in every style. To add a style, add an entry to `STYLES` in `tools/make_tag.py`, make a new client mod with the image, and list the mod and its style in `tools/graffiti_styles.json`. The script needs the Impact font. By default it reads `C:/Windows/Fonts/impact.ttf`; elsewhere, pass the font's path with `--font /path/to/impact.ttf`. Its output must stay 1024x1024, the size of the image it replaces.
 
 ## Checking
 
@@ -47,7 +49,7 @@ The script needs the Impact font. By default it reads `C:/Windows/Fonts/impact.t
 python tools/check_mods.py
 ```
 
-This checks each `mod.json` against the loader's rules (below), that `tuffd.png` is 1024x1024 RGBA and that `make_tag.py` still rebuilds it pixel for pixel, and that the GDScript parses. It exits 1 on any problem. The image checks need Pillow and the Impact font, and the script check needs `godot` (4.x) on PATH. Checks that can't run are reported as `SKIP`. Run it before releasing.
+This checks each `mod.json` against the loader's rules (below), that every mod's graffiti image is 1024x1024 RGBA and matches `make_tag.py` with that mod's style from `tools/graffiti_styles.json` exactly (every RGBA byte), and that the GDScript parses. It exits 1 on any problem. The image checks need Pillow and the Impact font, and the script check needs `godot` (4.x) on PATH. Checks that can't run are reported as `SKIP`. Run it before releasing.
 
 ## Tests
 

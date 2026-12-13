@@ -182,29 +182,119 @@ class ManifestRulesTest(CheckModsCase):
         self.assertTrue(any("over 64 KB" in e for e in check_mods.errors), check_mods.errors)
 
 
+FONT = Path("C:/Windows/Fonts/impact.ttf")
+CLASSIC = ROOT / "tm_graffiti/replace/assets/Community/Graffiti/tuffd.png"
+CHROME = ROOT / "tm_graffiti_chrome/replace/assets/Community/Graffiti/tuffd.png"
+
+
 @unittest.skipUnless(Image, "Pillow is not installed")
-class GraffitiTest(CheckModsCase):
-    def check_image(self, size, mode):
-        path = self.tmp / "tuffd.png"
-        Image.new(mode, size).save(path)
-        with unittest.mock.patch.object(check_mods, "GRAFFITI", path):
-            self.quiet(check_mods.check_graffiti)
+class TagImageTest(CheckModsCase):
+    def image_errors(self, path, style="classic"):
+        check_mods.errors.clear()
+        self.quiet(check_mods.check_tag_image, path, style)
         return list(check_mods.errors)
 
+    def blank(self, size, mode):
+        path = self.tmp / "tuffd.png"
+        Image.new(mode, size).save(path)
+        return path
+
     def test_wrong_size_is_rejected(self):
-        errs = self.check_image((512, 512), "RGBA")
+        errs = self.image_errors(self.blank((512, 512), "RGBA"))
         self.assertTrue(any("must be (1024, 1024) RGBA" in e for e in errs), errs)
 
     def test_wrong_mode_is_rejected(self):
-        errs = self.check_image((1024, 1024), "RGB")
+        errs = self.image_errors(self.blank((1024, 1024), "RGB"))
         self.assertTrue(any("must be (1024, 1024) RGBA" in e for e in errs), errs)
 
-    def test_image_that_differs_from_the_script_output_is_rejected(self):
-        # Right size and mode, but not what make_tag.py draws.
-        errs = self.check_image((1024, 1024), "RGBA")
-        if not errs and not Path("C:/Windows/Fonts/impact.ttf").is_file():
-            self.skipTest("the Impact font is not installed, so make_tag.py cannot rebuild the image")
-        self.assertTrue(any("differs from the committed" in e for e in errs), errs)
+    @unittest.skipUnless(FONT.is_file(), "the Impact font is not installed")
+    def test_committed_images_match_their_styles(self):
+        self.assertEqual(self.image_errors(CLASSIC, "classic"), [])
+        self.assertEqual(self.image_errors(CHROME, "chrome"), [])
+
+    @unittest.skipUnless(FONT.is_file(), "the Impact font is not installed")
+    def test_image_checked_against_the_wrong_style_is_rejected(self):
+        errs = self.image_errors(CHROME, "classic")
+        self.assertTrue(any("differs from make_tag.py --style classic" in e for e in errs), errs)
+
+    @unittest.skipUnless(FONT.is_file(), "the Impact font is not installed")
+    def test_recoloured_image_with_the_same_shape_is_rejected(self):
+        # Regression: comparing with ImageChops.difference().getbbox() only looks
+        # at alpha, so an image with the right shape but other colours passed.
+        img = Image.open(CLASSIC).convert("RGBA")
+        r, g, b, a = img.split()
+        path = self.tmp / "tuffd.png"
+        Image.merge("RGBA", (b, g, r, a)).save(path)  # swap red and blue
+        errs = self.image_errors(path, "classic")
+        self.assertTrue(any("differs from make_tag.py --style classic" in e for e in errs), errs)
+
+    @unittest.skipUnless(FONT.is_file(), "the Impact font is not installed")
+    def test_one_changed_pixel_is_rejected(self):
+        img = Image.open(CLASSIC).convert("RGBA")
+        x, y = 512, 450  # inside the letters, fully opaque
+        r, g, b, a = img.getpixel((x, y))
+        img.putpixel((x, y), ((r + 1) % 256, g, b, a))
+        path = self.tmp / "tuffd.png"
+        img.save(path)
+        self.assertNotEqual(self.image_errors(path, "classic"), [])
+
+
+@unittest.skipUnless(Image, "Pillow is not installed")
+class GraffitiStylesTest(CheckModsCase):
+    """check_graffiti() pairs every mod's graffiti image with a style."""
+
+    def setUp(self):
+        super().setUp()
+        patcher = unittest.mock.patch.object(check_mods, "ROOT", self.tmp)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.checked = []
+        patcher = unittest.mock.patch.object(check_mods, "check_tag_image",
+                                             lambda path, style: self.checked.append((path.parts[-6], style)))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def graffiti_mod(self, folder):
+        d = self.tmp / folder / check_mods.GRAFFITI_DIR
+        d.mkdir(parents=True)
+        Image.new("RGBA", (4, 4)).save(d / "tuffd.png")
+
+    def styles(self, mapping):
+        (self.tmp / "tools").mkdir(exist_ok=True)
+        (self.tmp / "tools/graffiti_styles.json").write_text(json.dumps(mapping))
+
+    def run_check(self):
+        check_mods.errors.clear()
+        self.quiet(check_mods.check_graffiti)
+        return list(check_mods.errors)
+
+    def test_each_mod_image_is_checked_with_its_style(self):
+        self.graffiti_mod("tag_a")
+        self.graffiti_mod("tag_b")
+        self.styles({"tag_a": "classic", "tag_b": "chrome"})
+        self.assertEqual(self.run_check(), [])
+        self.assertEqual(sorted(self.checked), [("tag_a", "classic"), ("tag_b", "chrome")])
+
+    def test_image_without_a_style_is_rejected(self):
+        self.graffiti_mod("tag_a")
+        self.styles({})
+        errs = self.run_check()
+        self.assertTrue(any("tag_a: graffiti image tuffd.png has no style" in e for e in errs), errs)
+
+    def test_missing_styles_file_rejects_every_image(self):
+        self.graffiti_mod("tag_a")
+        self.assertTrue(any("has no style" in e for e in self.run_check()))
+
+    def test_style_listed_for_a_mod_without_an_image_is_rejected(self):
+        self.graffiti_mod("tag_a")
+        self.styles({"tag_a": "classic", "gone_mod": "chrome"})
+        errs = self.run_check()
+        self.assertTrue(any("lists gone_mod, which has no graffiti image" in e for e in errs), errs)
+
+    def test_repo_styles_file_covers_the_repo_mods(self):
+        mapping = json.loads((ROOT / "tools/graffiti_styles.json").read_text())
+        images = {p.relative_to(ROOT).parts[0] for p in ROOT.glob(f"*/{check_mods.GRAFFITI_DIR}/*.png")}
+        self.assertEqual(set(mapping), images)
 
 
 def git(root, *args):

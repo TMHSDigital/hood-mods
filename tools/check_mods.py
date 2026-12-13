@@ -18,7 +18,8 @@ TAGS = {"UI", "Items", "Weapons", "Vehicles", "Characters", "Clothing", "World",
         "Audio", "Visuals", "Quality of Life", "Translations"}
 MAX_LEN = {"name": 64, "version": 32, "author": 64, "description": 2000}
 GAMEPLAY_REPLACE = {".gd", ".tscn", ".tres", ".res"}
-GRAFFITI = ROOT / "tm_graffiti/replace/assets/Community/Graffiti/tuffd.png"
+GRAFFITI_DIR = "replace/assets/Community/Graffiti"
+MAKE_TAG = Path(__file__).resolve().parent / "make_tag.py"
 
 errors = []
 
@@ -85,28 +86,47 @@ def check_manifest(mod_dir):
 
 
 def check_graffiti():
+    """Every graffiti image a mod replaces must have a make_tag.py style in
+    tools/graffiti_styles.json and match that style's output exactly."""
     try:
-        from PIL import Image, ImageChops
+        import PIL  # noqa: F401
     except ImportError:
         skip("graffiti image checks (Pillow is not installed)")
         return
-    img = Image.open(GRAFFITI)
+    styles_file = ROOT / "tools/graffiti_styles.json"
+    styles = json.loads(styles_file.read_text(encoding="utf-8")) if styles_file.is_file() else {}
+    images = sorted(ROOT.glob(f"*/{GRAFFITI_DIR}/*.png"))
+    for path in images:
+        mod = path.relative_to(ROOT).parts[0]
+        if mod not in styles:
+            fail(f"{mod}: graffiti image {path.name} has no style in tools/graffiti_styles.json")
+        else:
+            check_tag_image(path, styles[mod])
+    for mod in sorted(set(styles) - {p.relative_to(ROOT).parts[0] for p in images}):
+        fail(f"tools/graffiti_styles.json lists {mod}, which has no graffiti image")
+
+
+def check_tag_image(path, style):
+    from PIL import Image
+    label = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+    img = Image.open(path)
     if img.size != (1024, 1024) or img.mode != "RGBA":
-        fail(f"tuffd.png is {img.size} {img.mode}, must be (1024, 1024) RGBA")
+        fail(f"{label} is {img.size} {img.mode}, must be (1024, 1024) RGBA")
         return
-    print("ok  ", "tuffd.png is 1024x1024 RGBA")
+    print("ok  ", f"{label} is 1024x1024 RGBA")
     with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / "tuffd.png"
-        run = subprocess.run([sys.executable, str(ROOT / "tools/make_tag.py"), str(out)],
+        out = Path(tmp) / "tag.png"
+        run = subprocess.run([sys.executable, str(MAKE_TAG), str(out), "--style", style],
                              capture_output=True, text=True)
         if run.returncode != 0:
-            skip(f"make_tag.py rebuild (it failed: {run.stderr.strip().splitlines()[-1:]})")
+            skip(f"{label}: make_tag.py rebuild (it failed: {run.stderr.strip().splitlines()[-1:]})")
             return
-        rebuilt = Image.open(out).convert("RGBA")
-        if ImageChops.difference(img.convert("RGBA"), rebuilt).getbbox() is not None:
-            fail("make_tag.py output differs from the committed tuffd.png")
+        # Compare every RGBA byte: ImageChops.difference().getbbox() on RGBA
+        # only looks at alpha, so it would miss a recoloured image.
+        if Image.open(out).convert("RGBA").tobytes() != img.convert("RGBA").tobytes():
+            fail(f"{label} differs from make_tag.py --style {style}")
         else:
-            print("ok  ", "make_tag.py rebuilds tuffd.png pixel for pixel")
+            print("ok  ", f"{label} matches make_tag.py --style {style} pixel for pixel")
 
 
 def check_gdscript(scripts):
