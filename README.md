@@ -46,10 +46,19 @@ python tools/check_mods.py
 
 This checks each `mod.json` against the loader's rules (below), that `tuffd.png` is 1024x1024 RGBA and that `make_tag.py` still rebuilds it pixel for pixel, and that the GDScript parses. It exits 1 on any problem. The image checks need Pillow and the Impact font, and the script check needs `godot` (4.x) on PATH. Checks that can't run are reported as `SKIP`. Run it before releasing.
 
+## Tests
+
+```
+python -m unittest discover -s tests
+```
+
+This runs everything under `tests/` with the standard library's `unittest`: packaging and checker tests, plus the Street Sweeper tests. The Street Sweeper tests run `main.gd` in headless Godot against a fake `hood` API, take about 30 seconds, and are skipped if `godot` (4.x) is not on PATH (set `GODOT` to point at it otherwise). To run one file, use, for example, `python -m unittest discover -s tests -p test_package.py`.
+
 ## Releasing
 
 ```
 python tools/check_mods.py
+python -m unittest discover -s tests
 python tools/package.py
 ```
 
