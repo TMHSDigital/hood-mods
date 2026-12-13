@@ -3,7 +3,7 @@
 	"name": "TM Street Sweeper",
 	"version": "1.0.0",
 	"author": "T",
-	"description": "Adds the Street Sweeper: a shotgun with more damage, a 12-shell magazine and a faster pump. As host or in single player, you get one (plus 24 shells) when you spawn in, if you don't already have it. Co-op clients don't get one automatically.",
+	"description": "Adds the Street Sweeper: a shotgun with more damage, a 12-shell magazine and a faster pump. As host or in single player, you get one (plus 24 shells) when you spawn in, if you don't already have it. Co-op clients don't get one automatically. The settings card turns the gift off or changes the shell count.",
 	"entry": "main.gd",
 	"kind": "gameplay",
 	"mod_api": 1,

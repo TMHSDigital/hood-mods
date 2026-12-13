@@ -7,7 +7,7 @@ Two small mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), bui
 | Mod | Kind | What it does |
 | --- | --- | --- |
 | [`tm_graffiti`](tm_graffiti/) | client (visual only) | Replaces the `tuffd` community graffiti with a bright, drippy **TM** tag. It shows on the walls of Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool. |
-| [`tm_street_sweeper`](tm_street_sweeper/) | gameplay | Adds the **Street Sweeper**, a shotgun variant with 40 damage per pellet (base 25), a 12-shell magazine (base 6) and a faster pump (0.7 s, base 0.95 s). When you spawn in as host or in single player, you get one plus 24 shells, unless you already have one. |
+| [`tm_street_sweeper`](tm_street_sweeper/) | gameplay | Adds the **Street Sweeper**, a shotgun variant with 40 damage per pellet (base 25), a 12-shell magazine (base 6) and a faster pump (0.7 s, base 0.95 s). When you spawn in as host or in single player, you get one plus 24 shells, unless you already have one. Its settings card in the MODS window turns the gift off or sets the shell count (0 to 60). |
 
 ## Install
 
@@ -23,7 +23,7 @@ To uninstall a mod, delete its folder.
 
 ### Co-op
 
-`tm_street_sweeper` is a gameplay mod: everyone in a session needs it turned on, and the lobby checks this. Only the host gets the gun automatically. `tm_graffiti` is client-only and only changes your own screen.
+`tm_street_sweeper` is a gameplay mod: everyone in a session needs it turned on, and the lobby checks this. Only the host gets the gun automatically, so only the host's gift settings matter. They are saved in `%APPDATA%\Godot\app_userdata\HOOD\mod_settings\tm_street_sweeper.cfg`. `tm_graffiti` is client-only and only changes your own screen.
 
 ### Known limitation
 
