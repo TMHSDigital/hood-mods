@@ -1,8 +1,9 @@
 """Builds the release zips: dist/<id>-<version>.zip for each mod folder.
 
 Usage: python tools/package.py
-Each zip holds <id>/... with only the mod's files tracked by git, so it installs
-by dropping it into the mods folder. Standard library only.
+Each zip holds <id>/... with only the mod's files tracked by git, taken as
+committed (so line endings do not depend on the checkout), and installs by
+dropping it into the mods folder. Standard library only.
 """
 import json
 import subprocess
@@ -22,6 +23,13 @@ def git(*args):
                           capture_output=True, text=True).stdout
 
 
+def committed_bytes(path):
+    # The committed blob, not the working-tree file: a checkout with
+    # core.autocrlf=true has CRLF on disk, which would change the zip.
+    return subprocess.run(["git", "cat-file", "blob", f"HEAD:{path}"], cwd=ROOT,
+                          check=True, capture_output=True).stdout
+
+
 def mod_dirs():
     return sorted(p.parent for p in ROOT.glob("*/mod.json"))
 
@@ -39,7 +47,7 @@ def package(mod_dir):
            or Path(f).suffix.lower() in FORBIDDEN_SUFFIXES]
     if bad:
         return f"{name}: files a mod may not ship: {', '.join(bad)}"
-    manifest = json.loads((mod_dir / "mod.json").read_text(encoding="utf-8"))
+    manifest = json.loads(committed_bytes(f"{name}/mod.json").decode("utf-8"))
     if manifest.get("id") != name:
         return f"{name}: mod.json id {manifest.get('id')!r} differs from the folder name"
     version = str(manifest.get("version", "1.0"))
@@ -47,11 +55,12 @@ def package(mod_dir):
     out = DIST / f"{name}-{version}.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(files):
-            # Fixed timestamp so the same commit always gives the same zip.
+            # Fixed timestamp and committed bytes, so the same commit always
+            # gives the same zip on any machine.
             info = zipfile.ZipInfo(f, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            z.writestr(info, (ROOT / f).read_bytes())
+            z.writestr(info, committed_bytes(f))
     print(f"{out.relative_to(ROOT).as_posix()}  ({len(files)} files)")
     return None
 

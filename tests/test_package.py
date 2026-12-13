@@ -72,6 +72,18 @@ class PackageTest(unittest.TestCase):
         data = zipfile.ZipFile(self.root / "dist/cool_mod-2.1.zip").read("cool_mod/main.gd")
         self.assertEqual(data, b"extends Node\n# hello\n")
 
+    def test_zip_holds_committed_bytes_whatever_the_checkout_line_endings(self):
+        # Regression for #11: with core.autocrlf=true the working tree has CRLF,
+        # and the zip used to copy it.
+        self.add_mod("cool_mod", files={"main.gd": "extends Node\n# hello\n"})
+        git(self.root, "config", "core.autocrlf", "true")
+        (self.root / "cool_mod/main.gd").unlink()
+        git(self.root, "checkout", "--", "cool_mod/main.gd")
+        self.assertIn(b"\r\n", (self.root / "cool_mod/main.gd").read_bytes(), "checkout did not produce CRLF")
+        self.assertIsNone(self.build("cool_mod"))
+        data = zipfile.ZipFile(self.root / "dist/cool_mod-2.1.zip").read("cool_mod/main.gd")
+        self.assertEqual(data, b"extends Node\n# hello\n")
+
     def test_missing_version_defaults_to_1_0(self):
         self.add_mod("cool_mod", manifest={"id": "cool_mod"})
         self.assertIsNone(self.build("cool_mod"))
