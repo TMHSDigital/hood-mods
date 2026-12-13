@@ -1,13 +1,20 @@
 """Draws the TM graffiti tag used by the tm_graffiti mod.
 
-Usage: python tools/make_tag.py tm_graffiti/replace/assets/Community/Graffiti/tuffd.png
-Needs Pillow (pip install pillow) and the Impact font (C:/Windows/Fonts/impact.ttf).
+Usage: python tools/make_tag.py tm_graffiti/replace/assets/Community/Graffiti/tuffd.png [--font PATH]
+Needs Pillow (pip install pillow) and the Impact font (default C:/Windows/Fonts/impact.ttf;
+on Linux or macOS pass --font, e.g. the msttcorefonts or Microsoft Office copy of impact.ttf).
 Output: 1024x1024 RGBA PNG with a transparent background (same size as the game image it replaces).
 """
-import sys,random
+import argparse,os,sys,random
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
-out=sys.argv[1]; W=H=1024; random.seed(7)
-font=ImageFont.truetype("C:/Windows/Fonts/impact.ttf",560)
+ap=argparse.ArgumentParser(description="Draw the TM graffiti tag (1024x1024 RGBA PNG).")
+ap.add_argument("out",help="output PNG path, e.g. tm_graffiti/replace/assets/Community/Graffiti/tuffd.png")
+ap.add_argument("--font",default="C:/Windows/Fonts/impact.ttf",help="path to impact.ttf (default: %(default)s)")
+args=ap.parse_args()
+if not os.path.isfile(args.font):
+    sys.exit(f"error: font not found: {args.font}\nThe tag needs the Impact font (impact.ttf); pass its path with --font.")
+out=args.out; W=H=1024; random.seed(7)
+font=ImageFont.truetype(args.font,560)
 txt="TM"
 # text mask, slightly skewed for style
 mask=Image.new("L",(W,H),0); d=ImageDraw.Draw(mask)

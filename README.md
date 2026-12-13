@@ -36,7 +36,7 @@ pip install pillow
 python tools/make_tag.py tm_graffiti/replace/assets/Community/Graffiti/tuffd.png
 ```
 
-The script needs the Impact font (`C:/Windows/Fonts/impact.ttf`). Its output must stay 1024x1024, the size of the image it replaces.
+The script needs the Impact font. By default it reads `C:/Windows/Fonts/impact.ttf`; elsewhere, pass the font's path with `--font /path/to/impact.ttf`. Its output must stay 1024x1024, the size of the image it replaces.
 
 ## Checking
 
