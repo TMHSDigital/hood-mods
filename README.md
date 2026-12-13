@@ -57,6 +57,10 @@ python -m unittest discover -s tests
 
 This runs everything under `tests/` with the standard library's `unittest`: packaging and checker tests, plus the Street Sweeper and Arsenal tests. Those run each mod's `main.gd` in headless Godot against a fake `hood` API, take about 30 seconds each, and are skipped if `godot` (4.x) is not on PATH (set `GODOT` to point at it otherwise). To run one file, use, for example, `python -m unittest discover -s tests -p test_package.py`.
 
+## Versions and changelogs
+
+Each mod has a `CHANGELOG.md` in its folder, which ships inside its zip. When you change anything in a mod (code, manifest, images), bump `version` in its `mod.json` and add a `## <version>` entry at the top of its changelog. `tools/check_mods.py` enforces both rules. It fails if the changelog has no entry for the current version, and it fails if any file in the mod changed after the commit that set the current version. Changelog-only edits don't need a bump. Use a minor bump (1.0.0 -> 1.1.0) for new features or behavior changes and a patch bump (1.1.0 -> 1.1.1) for fixes.
+
 ## Releasing
 
 ```

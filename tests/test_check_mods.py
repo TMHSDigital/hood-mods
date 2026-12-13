@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -206,20 +207,179 @@ class GraffitiTest(CheckModsCase):
         self.assertTrue(any("differs from the committed" in e for e in errs), errs)
 
 
-class MainTest(CheckModsCase):
+def git(root, *args):
+    return subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid",
+                           "-c", "commit.gpgsign=false", *args],
+                          cwd=root, check=True, capture_output=True, text=True)
+
+
+class GitRepoCase(CheckModsCase):
+    """A throwaway git repo at self.tmp, with check_mods.ROOT pointed at it."""
+
+    def setUp(self):
+        super().setUp()
+        git(self.tmp, "init", "-q")
+        patcher = unittest.mock.patch.object(check_mods, "ROOT", self.tmp)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def released(self, folder="cool_mod", version="1.0.0"):
+        d = self.mod(folder, dict(GOOD, id=folder, version=version))
+        (d / "CHANGELOG.md").write_bytes(f"# log\n\n## {version}\n\n- first\n".encode())
+        self.commit(f"release {folder} {version}")
+        return d
+
+    def commit(self, msg):
+        git(self.tmp, "add", "-A")
+        git(self.tmp, "commit", "-q", "-m", msg)
+
+    def set_version(self, d, version):
+        m = json.loads((d / "mod.json").read_text())
+        m["version"] = version
+        (d / "mod.json").write_bytes(json.dumps(m).encode())
+
+    def bump_errors(self, d):
+        check_mods.errors.clear()
+        self.quiet(check_mods.check_version_bumped, d)
+        return list(check_mods.errors)
+
+
+class ChangelogTest(CheckModsCase):
+    def log_errors(self, text, version="1.2.0"):
+        d = self.mod(manifest=dict(GOOD, version=version))
+        if text is not None:
+            (d / "CHANGELOG.md").write_bytes(text.encode())
+        check_mods.errors.clear()
+        self.quiet(check_mods.check_changelog, d)
+        return list(check_mods.errors)
+
+    def test_missing_changelog_is_rejected(self):
+        self.assertTrue(any("no CHANGELOG.md" in e for e in self.log_errors(None)))
+
+    def test_changelog_without_the_current_version_is_rejected(self):
+        errs = self.log_errors("# log\n\n## 1.1.0\n- old\n")
+        self.assertTrue(any("no '## 1.2.0' entry" in e for e in errs), errs)
+
+    def test_matching_headings_pass(self):
+        for text in ("## 1.2.0\n", "# log\n\n## 1.2.0\n- x\n\n## 1.1.0\n", "## v1.2.0 (2026-12-13)\n", "##  1.2.0"):
+            with self.subTest(text=text):
+                self.assertEqual(self.log_errors(text), [])
+
+    def test_near_misses_are_rejected(self):
+        for text in ("## 1.2.00\n", "### 1.2.0\n", "- 1.2.0\n", "## 11.2.0\n", "text ## 1.2.0\n"):
+            with self.subTest(text=text):
+                self.assertNotEqual(self.log_errors(text), [])
+
+    def test_missing_version_means_1_0(self):
+        d = self.mod(manifest={k: v for k, v in GOOD.items() if k != "version"})
+        (d / "CHANGELOG.md").write_bytes(b"## 1.0\n")
+        self.quiet(check_mods.check_changelog, d)
+        self.assertEqual(check_mods.errors, [])
+
+
+class VersionBumpTest(GitRepoCase):
+    def test_unchanged_release_passes(self):
+        self.assertEqual(self.bump_errors(self.released()), [])
+
+    def test_committed_change_without_bump_is_rejected(self):
+        d = self.released()
+        (d / "main.gd").write_bytes(b"changed")
+        self.commit("tweak")
+        errs = self.bump_errors(d)
+        self.assertTrue(any("changed since version 1.0.0" in e and "cool_mod/main.gd" in e for e in errs), errs)
+
+    def test_uncommitted_change_without_bump_is_rejected(self):
+        d = self.released()
+        (d / "main.gd").write_bytes(b"changed")
+        self.assertTrue(any("cool_mod/main.gd" in e for e in self.bump_errors(d)))
+
+    def test_new_untracked_file_without_bump_is_rejected(self):
+        d = self.released()
+        (d / "extra.gd").write_bytes(b"new")
+        self.assertTrue(any("cool_mod/extra.gd" in e for e in self.bump_errors(d)))
+
+    def test_manifest_change_without_bump_is_rejected(self):
+        d = self.released()
+        m = json.loads((d / "mod.json").read_text())
+        m["description"] = "new text"
+        (d / "mod.json").write_bytes(json.dumps(m).encode())
+        self.commit("describe")
+        self.assertTrue(any("cool_mod/mod.json" in e for e in self.bump_errors(d)))
+
+    def test_changelog_only_change_passes(self):
+        d = self.released()
+        (d / "CHANGELOG.md").write_bytes(b"## 1.0.0\n- reworded\n")
+        self.commit("reword")
+        self.assertEqual(self.bump_errors(d), [])
+
+    def test_bump_in_the_working_tree_passes(self):
+        d = self.released()
+        (d / "main.gd").write_bytes(b"changed")
+        self.set_version(d, "1.1.0")
+        self.assertEqual(self.bump_errors(d), [])
+
+    def test_bump_committed_with_the_change_passes(self):
+        d = self.released()
+        (d / "main.gd").write_bytes(b"changed")
+        self.set_version(d, "1.1.0")
+        self.commit("1.1.0")
+        self.assertEqual(self.bump_errors(d), [])
+
+    def test_change_after_a_committed_bump_is_rejected(self):
+        d = self.released()
+        self.set_version(d, "1.1.0")
+        self.commit("1.1.0")
+        (d / "main.gd").write_bytes(b"changed later")
+        self.commit("later")
+        self.assertTrue(any("changed since version 1.1.0" in e for e in self.bump_errors(d)))
+
+    def test_other_mods_changes_do_not_count(self):
+        d = self.released()
+        other = self.released("other_mod")
+        (other / "main.gd").write_bytes(b"changed")
+        self.commit("other")
+        self.assertEqual(self.bump_errors(d), [])
+
+    def test_never_committed_mod_passes(self):
+        d = self.mod("fresh_mod", dict(GOOD, id="fresh_mod"))
+        self.assertEqual(self.bump_errors(d), [])
+
+
+class NotGitTest(CheckModsCase):
+    def test_outside_git_the_version_check_is_skipped(self):
+        d = self.mod()
+        with unittest.mock.patch.object(check_mods, "git",
+                                        lambda *a: subprocess.CompletedProcess(a, 128, "", "not a git repository")):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                check_mods.check_version_bumped(d)
+        self.assertEqual(check_mods.errors, [])
+        self.assertIn("SKIP", out.getvalue())
+
+
+class MainTest(GitRepoCase):
     def run_main(self):
-        with unittest.mock.patch.object(check_mods, "ROOT", self.tmp), \
-                unittest.mock.patch.object(check_mods, "check_graffiti", lambda: None), \
+        with unittest.mock.patch.object(check_mods, "check_graffiti", lambda: None), \
                 unittest.mock.patch.object(check_mods, "check_gdscript", lambda scripts: None):
             return self.quiet(check_mods.main)
 
     def test_main_returns_0_when_everything_passes(self):
-        self.mod()
+        self.released()
         self.assertEqual(self.run_main(), 0)
 
     def test_main_returns_1_when_a_check_fails(self):
-        self.mod()
+        self.released()
         self.mod("bad_mod", dict(GOOD, id="bad_mod", tags=["Nope"]))
+        self.assertEqual(self.run_main(), 1)
+
+    def test_main_returns_1_without_a_changelog(self):
+        self.released()
+        (self.tmp / "cool_mod/CHANGELOG.md").unlink()
+        self.assertEqual(self.run_main(), 1)
+
+    def test_main_returns_1_for_a_change_without_a_bump(self):
+        d = self.released()
+        (d / "main.gd").write_bytes(b"changed")
         self.assertEqual(self.run_main(), 1)
 
     def test_main_returns_1_when_there_are_no_mods(self):

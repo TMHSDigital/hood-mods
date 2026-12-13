@@ -129,12 +129,74 @@ def check_gdscript(scripts):
                 print("ok  ", f"{rel} parses")
 
 
+def manifest_version(text):
+    try:
+        m = json.loads(text)
+    except ValueError:
+        return None
+    return str(m.get("version", "1.0")) if isinstance(m, dict) else None
+
+
+def check_changelog(mod_dir):
+    """The mod's CHANGELOG.md must have a '## <version>' entry for its version."""
+    name = mod_dir.name
+    version = manifest_version((mod_dir / "mod.json").read_text(encoding="utf-8"))
+    if version is None:
+        return  # check_manifest already reports a broken manifest
+    log = mod_dir / "CHANGELOG.md"
+    if not log.is_file():
+        fail(f"{name}: no CHANGELOG.md (add a '## {version}' entry)")
+    elif not re.search(rf"^##\s+v?{re.escape(version)}(\s|$)", log.read_text(encoding="utf-8"), re.M):
+        fail(f"{name}: CHANGELOG.md has no '## {version}' entry")
+    else:
+        print("ok  ", f"{name}/CHANGELOG.md has {version}")
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+
+
+def check_version_bumped(mod_dir):
+    """Files in a mod must not change after the commit that set its version:
+    a change needs a new version (and changelog entry)."""
+    name = mod_dir.name
+    rel = f"{name}/mod.json"
+    if git("rev-parse", "--git-dir").returncode != 0:
+        skip(f"{name}: version check (not a git repository)")
+        return
+    version = manifest_version((mod_dir / "mod.json").read_text(encoding="utf-8"))
+    history = git("log", "--format=%H", "--", rel).stdout.split()
+    if version is None or not history:
+        return  # broken manifest (reported elsewhere) or a mod never committed
+    # Walk back from the newest commit while the committed version is the
+    # current one; the last such commit is where this version was set.
+    set_at = None
+    for commit in history:
+        if manifest_version(git("show", f"{commit}:{rel}").stdout) != version:
+            break
+        set_at = commit
+    if set_at is None:
+        print("ok  ", f"{name}: version {version} is new (not committed yet)")
+        return
+    changed = [f for f in git("diff", "--name-only", set_at, "--", name).stdout.split()
+               if f != f"{name}/CHANGELOG.md"]
+    changed += [f for f in git("ls-files", "--others", "--exclude-standard", "--", name).stdout.split()
+                if f != f"{name}/CHANGELOG.md"]
+    if changed:
+        fail(f"{name}: changed since version {version} was set ({', '.join(sorted(set(changed)))}); "
+             f"bump the version in mod.json and add a CHANGELOG.md entry")
+    else:
+        print("ok  ", f"{name}: no changes since version {version}")
+
+
 def main():
     mods = sorted(p.parent for p in ROOT.glob("*/mod.json"))
     if not mods:
         fail("no mod folders found")
     for mod_dir in mods:
         check_manifest(mod_dir)
+        check_changelog(mod_dir)
+        check_version_bumped(mod_dir)
     check_graffiti()
     check_gdscript(sorted(p for d in mods for p in d.rglob("*.gd")))
     print(f"\n{len(errors)} problem(s)" if errors else "\nall checks passed")
