@@ -38,9 +38,18 @@ python tools/make_tag.py tm_graffiti/replace/assets/Community/Graffiti/tuffd.png
 
 The script needs the Impact font (`C:/Windows/Fonts/impact.ttf`). Its output must stay 1024x1024, the size of the image it replaces.
 
+## Checking
+
+```
+python tools/check_mods.py
+```
+
+This checks each `mod.json` against the loader's rules (below), that `tuffd.png` is 1024x1024 RGBA and that `make_tag.py` still rebuilds it pixel for pixel, and that the GDScript parses. It exits 1 on any problem. The image checks need Pillow and the Impact font, and the script check needs `godot` (4.x) on PATH. Checks that can't run are reported as `SKIP`. Run it before releasing.
+
 ## Releasing
 
 ```
+python tools/check_mods.py
 python tools/package.py
 ```
 

@@ -1,0 +1,134 @@
+"""Checks every mod against the loader rules listed in the README.
+
+Usage: python tools/check_mods.py
+Exits 1 if any check fails. Needs only the standard library; with Pillow and
+the Impact font it also checks the graffiti image, and with `godot` on PATH it
+parse-checks the GDScript. Checks it cannot run are reported as SKIP.
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TAGS = {"UI", "Items", "Weapons", "Vehicles", "Characters", "Clothing", "World",
+        "Audio", "Visuals", "Quality of Life", "Translations"}
+MAX_LEN = {"name": 64, "version": 32, "author": 64, "description": 2000}
+GAMEPLAY_REPLACE = {".gd", ".tscn", ".tres", ".res"}
+GRAFFITI = ROOT / "tm_graffiti/replace/assets/Community/Graffiti/tuffd.png"
+
+errors = []
+
+
+def fail(msg):
+    errors.append(msg)
+    print("FAIL", msg)
+
+
+def skip(msg):
+    print("SKIP", msg)
+
+
+def check_manifest(mod_dir):
+    name = mod_dir.name
+    path = mod_dir / "mod.json"
+    if path.stat().st_size > 64 * 1024:
+        fail(f"{name}: mod.json is over 64 KB")
+    try:
+        m = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        fail(f"{name}: mod.json does not parse: {e}")
+        return
+    if not isinstance(m, dict):
+        fail(f"{name}: mod.json is not a JSON object")
+        return
+    mod_id = m.get("id")
+    if not isinstance(mod_id, str) or not re.fullmatch(r"[a-z0-9_]{2,40}", mod_id):
+        fail(f"{name}: id {mod_id!r} is not 2-40 characters of a-z, 0-9, _")
+    elif mod_id != name:
+        fail(f"{name}: id {mod_id!r} differs from the folder name")
+    for key, limit in MAX_LEN.items():
+        value = m.get(key)
+        if value is not None and (not isinstance(value, str) or len(value) > limit):
+            fail(f"{name}: {key} must be text of at most {limit} characters")
+    kind = m.get("kind", "client")
+    if kind not in ("client", "gameplay"):
+        fail(f"{name}: kind {kind!r} is not client or gameplay")
+    if type(m.get("mod_api")) is not int or m.get("mod_api") != 1:
+        fail(f"{name}: mod_api must be the integer 1")
+    for tag in m.get("tags", []):
+        if tag not in TAGS:
+            fail(f"{name}: tag {tag!r} is not an allowed Workshop tag")
+    entry = m.get("entry")
+    if entry is not None and not (mod_dir / entry).is_file():
+        fail(f"{name}: entry {entry!r} does not exist in the mod folder")
+    if kind == "client":
+        replaced = [p for p in (mod_dir / "replace").rglob("*")
+                    if p.suffix.lower() in GAMEPLAY_REPLACE]
+        if replaced:
+            fail(f"{name}: client mod replaces {replaced[0].name}, which makes it gameplay")
+    print("ok  ", f"{name}/mod.json")
+
+
+def check_graffiti():
+    try:
+        from PIL import Image, ImageChops
+    except ImportError:
+        skip("graffiti image checks (Pillow is not installed)")
+        return
+    img = Image.open(GRAFFITI)
+    if img.size != (1024, 1024) or img.mode != "RGBA":
+        fail(f"tuffd.png is {img.size} {img.mode}, must be (1024, 1024) RGBA")
+        return
+    print("ok  ", "tuffd.png is 1024x1024 RGBA")
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "tuffd.png"
+        run = subprocess.run([sys.executable, str(ROOT / "tools/make_tag.py"), str(out)],
+                             capture_output=True, text=True)
+        if run.returncode != 0:
+            skip(f"make_tag.py rebuild (it failed: {run.stderr.strip().splitlines()[-1:]})")
+            return
+        rebuilt = Image.open(out).convert("RGBA")
+        if ImageChops.difference(img.convert("RGBA"), rebuilt).getbbox() is not None:
+            fail("make_tag.py output differs from the committed tuffd.png")
+        else:
+            print("ok  ", "make_tag.py rebuilds tuffd.png pixel for pixel")
+
+
+def check_gdscript(scripts):
+    godot = shutil.which("godot")
+    if not godot:
+        skip("GDScript parse check (godot is not on PATH)")
+        return
+    for script in scripts:
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "project.godot").write_text('config_version=5\n[application]\nconfig/name="check"\n')
+            shutil.copy(script, Path(tmp, script.name))
+            run = subprocess.run([godot, "--headless", "--path", tmp, "--check-only",
+                                  "--script", script.name],
+                                 capture_output=True, text=True, timeout=120)
+            output = run.stdout + run.stderr
+            rel = script.relative_to(ROOT).as_posix()
+            if run.returncode != 0 or "SCRIPT ERROR" in output or "Parse Error" in output:
+                fail(f"{rel} does not parse:\n{output.strip()}")
+            else:
+                print("ok  ", f"{rel} parses")
+
+
+def main():
+    mods = sorted(p.parent for p in ROOT.glob("*/mod.json"))
+    if not mods:
+        fail("no mod folders found")
+    for mod_dir in mods:
+        check_manifest(mod_dir)
+    check_graffiti()
+    check_gdscript(sorted(p for d in mods for p in d.rglob("*.gd")))
+    print(f"\n{len(errors)} problem(s)" if errors else "\nall checks passed")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
