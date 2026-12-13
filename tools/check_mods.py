@@ -59,12 +59,23 @@ def check_manifest(mod_dir):
         fail(f"{name}: kind {kind!r} is not client or gameplay")
     if type(m.get("mod_api")) is not int or m.get("mod_api") != 1:
         fail(f"{name}: mod_api must be the integer 1")
-    for tag in m.get("tags", []):
-        if tag not in TAGS:
-            fail(f"{name}: tag {tag!r} is not an allowed Workshop tag")
+    tags = m.get("tags", [])
+    if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
+        fail(f"{name}: tags must be a list of text")
+    else:
+        for tag in tags:
+            if tag not in TAGS:
+                fail(f"{name}: tag {tag!r} is not an allowed Workshop tag")
     entry = m.get("entry")
-    if entry is not None and not (mod_dir / entry).is_file():
-        fail(f"{name}: entry {entry!r} does not exist in the mod folder")
+    if entry is not None:
+        if not isinstance(entry, str):
+            fail(f"{name}: entry must be text")
+        else:
+            target = (mod_dir / entry).resolve()
+            if not target.is_relative_to(mod_dir.resolve()):
+                fail(f"{name}: entry {entry!r} is outside the mod folder")
+            elif not target.is_file():
+                fail(f"{name}: entry {entry!r} does not exist in the mod folder")
     if kind == "client":
         replaced = [p for p in (mod_dir / "replace").rglob("*")
                     if p.suffix.lower() in GAMEPLAY_REPLACE]

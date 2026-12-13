@@ -122,8 +122,30 @@ class ManifestRulesTest(CheckModsCase):
     def test_every_allowed_tag_passes(self):
         self.assertAccepted(tags=sorted(check_mods.TAGS))
 
+    def test_tags_that_are_not_a_list_of_text_are_one_clear_error(self):
+        # Regression for #10: null crashed, a string was checked letter by letter.
+        for bad in (None, "Visuals", ["Weapons", 3]):
+            with self.subTest(tags=bad):
+                errs = self.errors_for(tags=bad)
+                self.assertEqual(errs, ["cool_mod: tags must be a list of text"])
+
     def test_missing_entry_file_is_rejected(self):
         self.assertRejected("does not exist in the mod folder", entry="nope.gd")
+
+    def test_entry_in_a_subfolder_passes(self):
+        self.mod(files=("main.gd", "scripts/entry.gd"))
+        self.assertAccepted(entry="scripts/entry.gd")
+
+    def test_entry_outside_the_mod_folder_is_rejected(self):
+        # Regression for #10: a file that exists outside the mod used to pass.
+        (self.tmp / "outside.gd").write_bytes(b"x")
+        for bad in ("../outside.gd", str(self.tmp / "outside.gd"), "scripts/../../outside.gd"):
+            with self.subTest(entry=bad):
+                self.assertRejected("is outside the mod folder", entry=bad)
+
+    def test_entry_that_is_not_text_is_one_clear_error(self):
+        # Regression for #10: a number crashed with a TypeError.
+        self.assertEqual(self.errors_for(entry=5), ["cool_mod: entry must be text"])
 
     def test_client_mod_replacing_game_scripts_or_resources_is_rejected(self):
         # One folder per file, so each case holds only that one replacement.
