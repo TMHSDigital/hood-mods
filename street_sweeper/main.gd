@@ -1,14 +1,14 @@
 extends Node
 
-## TM Street Sweeper: a stronger copy of the game's shotgun.
+## Street Sweeper: a stronger copy of the game's shotgun.
 ## Base shotgun (resources/items/shotgun.tres, game 0.14.38): damage 25 per
 ## pellet, 7 pellets, magazine 6, attack_cooldown 0.95, ammo shotgun_shell.
 
-const GUN_ID := &"tm_street_sweeper"
+const GUN_ID := &"street_sweeper"
 const BASE_ID := &"shotgun"
 const DEFAULT_SHELLS := 24
 const MAX_SHELLS := 60
-const SETTINGS_PATH := "user://mod_settings/tm_street_sweeper.cfg"
+const SETTINGS_PATH := "user://mod_settings/street_sweeper.cfg"
 # The save's inventory can land well after player_ready, and load times vary a
 # lot between machines, so the gift waits on the inventory, not on a fixed delay.
 const POLL_SECONDS := 0.25
@@ -16,7 +16,7 @@ const SETTLE_SECONDS := 2.0           # inventory must exist this long, gun-free
 const INVENTORY_WAIT_SECONDS := 20.0  # give up if it never shows up
 
 var hood
-var mod_id := "tm_street_sweeper"
+var mod_id := "street_sweeper"
 var _granting := false
 # Settings from the MODS window card (see _mod_settings).
 var give_on_spawn := true
@@ -39,7 +39,7 @@ func _mod_init(api, mod: Dictionary) -> void:
 		return
 	hood.player_ready.connect(_on_player_ready)
 	hood.log_info("Street Sweeper ready", mod_id)
-	hood.ui.toast("TM Street Sweeper loaded", 1)
+	hood.ui.toast("Street Sweeper loaded", 1)
 
 
 func _on_player_ready(player: Node) -> void:

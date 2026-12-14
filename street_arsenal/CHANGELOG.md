@@ -1,4 +1,4 @@
-# TM Arsenal changelog
+# Street Arsenal changelog
 
 ## 1.0.0
 

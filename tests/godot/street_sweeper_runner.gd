@@ -1,12 +1,12 @@
 extends SceneTree
-# Headless tests for tm_street_sweeper/main.gd with a fake `hood` API.
+# Headless tests for street_sweeper/main.gd with a fake `hood` API.
 # Run by tests/test_street_sweeper.py, which copies this file and main.gd into
 # a temporary Godot project. Prints one "PASS <name>" or "FAIL <name>: <why>"
 # line per case, then "DONE <failures>", and exits 1 if any case failed.
 # Timers run at 10x so the 2 s settle and 20 s give-up take a fraction of that.
 
-const SETTINGS := "user://mod_settings/tm_street_sweeper.cfg"
-const GUN := &"tm_street_sweeper"
+const SETTINGS := "user://mod_settings/street_sweeper.cfg"
+const GUN := &"street_sweeper"
 
 
 class Bag:
@@ -111,7 +111,7 @@ func spawn(inv_delay: float, owns_gun: bool, settings := "", ready_twice := fals
 	root.add_child(player)
 	hood.weapons.player = player
 	hood.weapons.shows_in_bag = gift_in_bag
-	mod._mod_init(hood, {"id": "tm_street_sweeper"})
+	mod._mod_init(hood, {"id": "street_sweeper"})
 	var bag := Bag.new()
 	if owns_gun:
 		bag.items[GUN] = 1
@@ -216,11 +216,11 @@ func _derive_props() -> void:
 	var hood := Hood.new()
 	var mod: Node = mod_script.new()
 	root.add_child(mod)
-	mod._mod_init(hood, {"id": "tm_street_sweeper"})
+	mod._mod_init(hood, {"id": "street_sweeper"})
 	var d: Array = hood.items.derived[0] if hood.items.derived.size() > 0 else []
 	var props: Dictionary = d[2] if d.size() > 2 else {}
 	check("derives from the shotgun under the mod's id",
-		d.size() == 4 and d[0] == &"shotgun" and d[1] == GUN and d[3] == "tm_street_sweeper", str(d))
+		d.size() == 4 and d[0] == &"shotgun" and d[1] == GUN and d[3] == "street_sweeper", str(d))
 	check("documented stats: damage *1.6, magazine 12, cooldown 0.7",
 		props.get("damage") == "*1.6" and props.get("magazine_size") == 12 and is_equal_approx(float(props.get("attack_cooldown", 0)), 0.7),
 		str(props))
@@ -232,7 +232,7 @@ func _derive_failure() -> void:
 	hood.items.fail = true
 	var mod: Node = mod_script.new()
 	root.add_child(mod)
-	mod._mod_init(hood, {"id": "tm_street_sweeper"})
+	mod._mod_init(hood, {"id": "street_sweeper"})
 	check("failed derive shows an error toast",
 		hood.ui.toasts.any(func(t): return t[1] == 3), str(hood.ui.toasts))
 	check("failed derive does not listen for player_ready",

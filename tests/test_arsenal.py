@@ -1,4 +1,4 @@
-"""Runs the headless Godot tests for tm_arsenal/main.gd.
+"""Runs the headless Godot tests for street_arsenal/main.gd.
 
 Needs Godot 4 on PATH as `godot` (or set GODOT to its path); skipped otherwise.
 Each Godot case is reported as its own subtest.
@@ -26,7 +26,7 @@ class ArsenalTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "project.godot").write_text(
                 f'config_version=5\n[application]\nconfig/name="{name}"\n')
-            shutil.copy(ROOT / "tm_arsenal/main.gd", Path(tmp, "main.gd"))
+            shutil.copy(ROOT / "street_arsenal/main.gd", Path(tmp, "main.gd"))
             shutil.copy(RUNNER, Path(tmp, "runner.gd"))
             run = subprocess.run([GODOT, "--headless", "--path", tmp, "-s", "runner.gd"],
                                  capture_output=True, text=True, timeout=900)

@@ -1,0 +1,11 @@
+{
+	"id": "drip_graffiti",
+	"name": "Drip Graffiti",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Replaces the 'tuffd' community graffiti with a bright, drippy graffiti tag. Shows on the walls of Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool.",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals"]
+}

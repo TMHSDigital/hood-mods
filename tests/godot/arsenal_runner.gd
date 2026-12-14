@@ -1,12 +1,12 @@
 extends SceneTree
-# Headless tests for tm_arsenal/main.gd with a fake `hood` API.
+# Headless tests for street_arsenal/main.gd with a fake `hood` API.
 # Run by tests/test_arsenal.py, which copies this file and main.gd into a
 # temporary Godot project. Prints one "PASS <name>" or "FAIL <name>: <why>"
 # line per case, then "DONE <failures>", and exits 1 if any case failed.
 
-const SETTINGS := "user://mod_settings/tm_arsenal.cfg"
-const PISTOL := &"tm_corner_piece"
-const RIFLE := &"tm_block_party"
+const SETTINGS := "user://mod_settings/street_arsenal.cfg"
+const PISTOL := &"corner_piece"
+const RIFLE := &"block_party"
 
 
 class Bag:
@@ -116,7 +116,7 @@ func spawn(o := {}) -> Hood:
 	root.add_child(player)
 	hood.weapons.player = player
 	hood.weapons.shows_in_bag = o.get("gift_in_bag", true)
-	mod._mod_init(hood, {"id": "tm_arsenal"})
+	mod._mod_init(hood, {"id": "street_arsenal"})
 	var bag := Bag.new()
 	for id in o.get("owned", []):
 		bag.items[id] = 1
@@ -207,7 +207,7 @@ func _init_mod(missing := []) -> Hood:
 	hood.items.missing_bases = missing
 	var mod: Node = mod_script.new()
 	root.add_child(mod)
-	mod._mod_init(hood, {"id": "tm_arsenal"})
+	mod._mod_init(hood, {"id": "street_arsenal"})
 	hood.listening = not hood.get_signal_connection_list("player_ready").is_empty()
 	mod.free()
 	return hood
@@ -218,7 +218,7 @@ func _derive_cases() -> void:
 	var d: Array = h.items.derived
 	check("derives the pistol and rifle under the mod's id",
 		d.size() == 2 and d[0][0] == &"pistol" and d[0][1] == PISTOL and d[1][0] == &"rifle" and d[1][1] == RIFLE
-		and d[0][3] == "tm_arsenal" and d[1][3] == "tm_arsenal", str(d))
+		and d[0][3] == "street_arsenal" and d[1][3] == "street_arsenal", str(d))
 	var p: Dictionary = d[0][2] if d.size() > 0 else {}
 	var r: Dictionary = d[1][2] if d.size() > 1 else {}
 	check("Corner Piece stats: damage *1.25, magazine *2, cooldown *0.8",

@@ -8,8 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAKE_TAG = ROOT / "tools/make_tag.py"
 FONT = Path("C:/Windows/Fonts/impact.ttf")
-CLASSIC = ROOT / "tm_graffiti/replace/assets/Community/Graffiti/tuffd.png"
-CHROME = ROOT / "tm_graffiti_chrome/replace/assets/Community/Graffiti/tuffd.png"
+CLASSIC = ROOT / "drip_graffiti/replace/assets/Community/Graffiti/tuffd.png"
+CHROME = ROOT / "chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png"
 
 try:
     from PIL import Image

@@ -1,4 +1,4 @@
-# TM Street Sweeper changelog
+# Street Sweeper changelog
 
 ## 1.1.0
 

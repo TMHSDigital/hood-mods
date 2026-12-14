@@ -68,7 +68,7 @@ DROP = object()
 
 class ManifestRulesTest(CheckModsCase):
     def test_repo_manifests_pass(self):
-        for folder in ("tm_graffiti", "tm_street_sweeper"):
+        for folder in ("drip_graffiti", "street_sweeper"):
             with self.subTest(mod=folder):
                 self.quiet(check_mods.check_manifest, ROOT / folder)
                 self.assertEqual(check_mods.errors, [])
@@ -183,8 +183,8 @@ class ManifestRulesTest(CheckModsCase):
 
 
 FONT = Path("C:/Windows/Fonts/impact.ttf")
-CLASSIC = ROOT / "tm_graffiti/replace/assets/Community/Graffiti/tuffd.png"
-CHROME = ROOT / "tm_graffiti_chrome/replace/assets/Community/Graffiti/tuffd.png"
+CLASSIC = ROOT / "drip_graffiti/replace/assets/Community/Graffiti/tuffd.png"
+CHROME = ROOT / "chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png"
 
 
 @unittest.skipUnless(Image, "Pillow is not installed")

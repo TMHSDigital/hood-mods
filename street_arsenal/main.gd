@@ -1,13 +1,13 @@
 extends Node
 
-## TM Arsenal: stronger copies of the game's pistol and rifle.
+## Street Arsenal: stronger copies of the game's pistol and rifle.
 ## Stats are multipliers on the base item, so they follow the game's own
 ## values. Each weapon loads on its own: if one base item is missing, the
 ## other still works.
 
 const WEAPONS := [
 	{
-		"id": &"tm_corner_piece",
+		"id": &"corner_piece",
 		"base": &"pistol",
 		"key": "corner_piece",
 		"name": "Corner Piece",
@@ -21,7 +21,7 @@ const WEAPONS := [
 		"ammo": 36,
 	},
 	{
-		"id": &"tm_block_party",
+		"id": &"block_party",
 		"base": &"rifle",
 		"key": "block_party",
 		"name": "Block Party",
@@ -35,14 +35,14 @@ const WEAPONS := [
 		"ammo": 60,
 	},
 ]
-const SETTINGS_PATH := "user://mod_settings/tm_arsenal.cfg"
-# Same gift timing as TM Street Sweeper: wait on the inventory, not a delay.
+const SETTINGS_PATH := "user://mod_settings/street_arsenal.cfg"
+# Same gift timing as Street Sweeper: wait on the inventory, not a delay.
 const POLL_SECONDS := 0.25
 const SETTLE_SECONDS := 2.0           # inventory must exist this long first
 const INVENTORY_WAIT_SECONDS := 20.0  # give up if it never shows up
 
 var hood
-var mod_id := "tm_arsenal"
+var mod_id := "street_arsenal"
 var loaded: Array = []       # weapon entries whose derive succeeded
 var enabled := {}            # setting key -> give on spawn
 var _granting := false
@@ -54,15 +54,15 @@ func _mod_init(api, mod: Dictionary) -> void:
 	# Registered every start, on every peer, before a save holding them loads.
 	for w in WEAPONS:
 		if hood.items.derive(w.base, w.id, w.props, mod_id) == null:
-			hood.ui.toast("TM Arsenal: %s failed to load (no '%s' item?)" % [w.name, w.base], 3)
-			hood.log_info("TM Arsenal: derive from '%s' failed, %s skipped" % [w.base, w.name], mod_id)
+			hood.ui.toast("Street Arsenal: %s failed to load (no '%s' item?)" % [w.name, w.base], 3)
+			hood.log_info("Street Arsenal: derive from '%s' failed, %s skipped" % [w.base, w.name], mod_id)
 		else:
 			loaded.append(w)
 	if loaded.is_empty():
 		return
 	hood.player_ready.connect(_on_player_ready)
-	hood.log_info("TM Arsenal ready (%d weapons)" % loaded.size(), mod_id)
-	hood.ui.toast("TM Arsenal loaded", 1)
+	hood.log_info("Street Arsenal ready (%d weapons)" % loaded.size(), mod_id)
+	hood.ui.toast("Street Arsenal loaded", 1)
 
 
 func _on_player_ready(player: Node) -> void:
@@ -88,7 +88,7 @@ func _grant_missing(player: Node) -> void:
 	var bag = null
 	while settled < SETTLE_SECONDS:
 		if waited >= INVENTORY_WAIT_SECONDS:
-			hood.log_info("TM Arsenal: no inventory after %d s, no gift" % int(INVENTORY_WAIT_SECONDS), mod_id)
+			hood.log_info("Street Arsenal: no inventory after %d s, no gift" % int(INVENTORY_WAIT_SECONDS), mod_id)
 			return
 		await get_tree().create_timer(POLL_SECONDS).timeout
 		waited += POLL_SECONDS
@@ -145,4 +145,4 @@ func _save_settings() -> void:
 		cfg.set_value("gift", w.key, enabled.get(w.key, true))
 	var err := cfg.save(SETTINGS_PATH)
 	if err != OK and hood != null:
-		hood.log_info("TM Arsenal: could not save settings (error %d)" % err, mod_id)
+		hood.log_info("Street Arsenal: could not save settings (error %d)" % err, mod_id)

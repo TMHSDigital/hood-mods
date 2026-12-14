@@ -1,8 +1,8 @@
-"""Draws the TM graffiti tag used by the TM graffiti mods.
+"""Draws the graffiti tag used by the graffiti mods (drip_graffiti, chrome_graffiti).
 
 Usage: python tools/make_tag.py <out.png> [--style classic|chrome] [--font PATH]
-  classic (default): tm_graffiti/replace/assets/Community/Graffiti/tuffd.png
-  chrome:            tm_graffiti_chrome/replace/assets/Community/Graffiti/tuffd.png
+  classic (default): drip_graffiti/replace/assets/Community/Graffiti/tuffd.png
+  chrome:            chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png
 Which style each mod uses is listed in tools/graffiti_styles.json.
 Needs Pillow (pip install pillow) and the Impact font (default C:/Windows/Fonts/impact.ttf;
 on Linux or macOS pass --font, e.g. the msttcorefonts or Microsoft Office copy of impact.ttf).
@@ -12,7 +12,7 @@ import argparse,os,sys,random
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 # Colours per style. Shapes, drips and speckle come from the same seeded random
 # sequence in every style, so only the colours differ. classic must stay as is:
-# the committed tm_graffiti image is checked against it pixel for pixel.
+# the committed drip_graffiti image is checked against it pixel for pixel.
 STYLES={
     "classic":{  # hot pink -> orange -> yellow fill, cyan outline, near-black shadow
         "fill":[(0,(255,40,170)),(0.5,(255,120,20)),(1,(255,235,30))],
@@ -21,8 +21,8 @@ STYLES={
         "fill":[(0,(250,250,255)),(0.45,(175,185,200)),(0.55,(120,130,150)),(1,(215,220,235))],
         "outline":(255,30,170),"shadow":(35,5,50),"highlight":(255,255,255),"speckle":(255,30,170)},
 }
-ap=argparse.ArgumentParser(description="Draw the TM graffiti tag (1024x1024 RGBA PNG).")
-ap.add_argument("out",help="output PNG path, e.g. tm_graffiti/replace/assets/Community/Graffiti/tuffd.png")
+ap=argparse.ArgumentParser(description="Draw the graffiti tag (1024x1024 RGBA PNG).")
+ap.add_argument("out",help="output PNG path, e.g. drip_graffiti/replace/assets/Community/Graffiti/tuffd.png")
 ap.add_argument("--style",choices=sorted(STYLES),default="classic",help="colour style (default: %(default)s)")
 ap.add_argument("--font",default="C:/Windows/Fonts/impact.ttf",help="path to impact.ttf (default: %(default)s)")
 args=ap.parse_args()
