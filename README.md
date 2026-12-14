@@ -1,5 +1,7 @@
 # HOOD Mods
 
+[![CI](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml)
+
 Six mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti and paint jobs you design yourself.
 
 | Mod | Type | What it adds |

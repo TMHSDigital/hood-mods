@@ -39,6 +39,8 @@ python -m unittest discover -s tests -p test_liveries.py    # one file
 
 The mod scripts are tested by running them in headless Godot against a fake `hood` API (`tests/godot/*_runner.gd`). Each runner reports every case as its own subtest and takes about 30 seconds.
 
+CI (`.github/workflows/ci.yml`) runs `check_mods.py` and the whole suite on every push and pull request, on Linux with a checksum-verified Godot. CI has no Impact font, so the graffiti rebuild checks are skipped there; run them locally before changing a tag.
+
 ## Versions and changelogs
 
 When you change anything in a mod (code, manifest, images):
