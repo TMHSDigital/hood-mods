@@ -123,9 +123,9 @@ When you spawn in as host or in single player, you get each one you don't alread
 
 Both replace one of the game's community graffiti designs with a hand-styled tag. It shows on the walls of the Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool.
 
-| Drip Graffiti | Chrome Graffiti |
-| --- | --- |
-| Hot pink to yellow fill, cyan drips | Silver fill, hot-magenta drips |
+![Drip Graffiti (left) and Chrome Graffiti (right) on a brick wall](docs/images/graffiti-preview.png)
+
+*Left: Drip Graffiti (hot pink to yellow fill, cyan drips). Right: Chrome Graffiti (silver fill, hot-magenta drips).*
 
 Turn on **only one** of the two, because both replace the same image.
 

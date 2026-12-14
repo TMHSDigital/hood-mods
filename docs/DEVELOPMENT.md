@@ -11,6 +11,7 @@ How the mods are built, checked, tested and released, plus notes on HOOD's mod f
 | `tools/package.py` | Builds one release zip per mod. |
 | `tools/make_tag.py` | Draws the graffiti tag images. |
 | `tools/graffiti_styles.json` | Which `make_tag.py` style each graffiti mod uses. |
+| `tools/make_preview.py` | Draws the README's graffiti preview from the tag images. Rerun it after changing a tag; a test checks it's current. |
 | `tests/` | Tests: `unittest`, plus headless Godot runners in `tests/godot/`. |
 
 Requirements: Python 3.9+, [Pillow](https://pypi.org/project/Pillow/) (`pip install pillow`) for the image tools, the Impact font for the graffiti images, and [Godot 4](https://godotengine.org/) on `PATH` as `godot` (or set `GODOT`) for the GDScript checks and tests. Anything that's missing is reported as `SKIP`, not as a failure.
