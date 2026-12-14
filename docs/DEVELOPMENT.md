@@ -1,0 +1,119 @@
+# Development
+
+How the mods are built, checked, tested and released, plus notes on HOOD's mod format.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `custom_liveries/`, `street_sweeper/`, `street_arsenal/`, `drip_graffiti/`, `chrome_graffiti/` | One folder per mod. Each has a `mod.json`, a `CHANGELOG.md`, and its code (`main.gd`) or replacement files (`replace/...`). |
+| `tools/check_mods.py` | Checks every mod against the loader's rules. This is the release gate. |
+| `tools/package.py` | Builds one release zip per mod. |
+| `tools/make_tag.py` | Draws the graffiti tag images. |
+| `tools/graffiti_styles.json` | Which `make_tag.py` style each graffiti mod uses. |
+| `tests/` | Tests: `unittest`, plus headless Godot runners in `tests/godot/`. |
+
+Requirements: Python 3.9+, [Pillow](https://pypi.org/project/Pillow/) (`pip install pillow`) for the image tools, the Impact font for the graffiti images, and [Godot 4](https://godotengine.org/) on `PATH` as `godot` (or set `GODOT`) for the GDScript checks and tests. Anything that's missing is reported as `SKIP`, not as a failure.
+
+## Check
+
+```
+python tools/check_mods.py
+```
+
+This checks:
+- each `mod.json` against the loader's rules (below);
+- that each mod's `CHANGELOG.md` has an entry for its version, and that no mod changed since its version was set;
+- that each graffiti image is 1024x1024 RGBA and matches `make_tag.py` exactly for that mod's style;
+- that the GDScript parses.
+
+It exits 1 on any problem.
+
+## Test
+
+```
+python -m unittest discover -s tests
+python -m unittest discover -s tests -p test_liveries.py    # one file
+```
+
+The mod scripts are tested by running them in headless Godot against a fake `hood` API (`tests/godot/*_runner.gd`). Each runner reports every case as its own subtest and takes about 30 seconds.
+
+## Versions and changelogs
+
+When you change anything in a mod (code, manifest, images):
+1. bump `version` in its `mod.json`: minor (`1.0.0` → `1.1.0`) for new features or behavior changes, patch (`1.1.0` → `1.1.1`) for fixes;
+2. add a `## <version>` entry at the top of its `CHANGELOG.md`.
+
+`check_mods.py` enforces both. Changelog-only edits don't need a bump.
+
+## Release
+
+```
+python tools/check_mods.py
+python -m unittest discover -s tests
+python tools/package.py
+```
+
+`package.py` builds `dist/<id>-<version>.zip` for each mod from the committed files. It refuses a mod with uncommitted changes, an `id` that differs from its folder name, or files the game never allows (`override.cfg`, `project.godot`, native libraries). Attach the zips to a GitHub release:
+
+```
+gh release create v1.0.0 dist/*.zip --title "v1.0.0"
+```
+
+## Graffiti images
+
+```
+python tools/make_tag.py drip_graffiti/replace/assets/Community/Graffiti/tuffd.png
+python tools/make_tag.py chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png --style chrome
+```
+
+`--style` picks the colours. The shape, drips and speckle are the same in every style. To add a style:
+1. add it to `STYLES` in `tools/make_tag.py`;
+2. make a new client mod with the image;
+3. list the mod and its style in `tools/graffiti_styles.json`.
+
+The default font path is `C:/Windows/Fonts/impact.ttf`; elsewhere, pass `--font /path/to/impact.ttf`.
+
+## HOOD's mod format (0.14.38)
+
+These notes come from studying the game's built-in loader. They are not official documentation.
+
+**Where mods are read from**, in this order:
+1. a `mods` folder next to `HOOD.exe` (if you create one);
+2. `%APPDATA%\Godot\app_userdata\HOOD\mods`;
+3. `--mods-dir=` folders;
+4. subscribed Steam Workshop items.
+
+A mod can be a folder with a `mod.json` (up to two folders deep inside a download folder), a `.zip` of such a folder, or a `.pck`/`.zip` pack that holds `mods/<id>/mod.json`.
+
+**`mod.json`** is a JSON object of at most 64 KB. Unknown fields are ignored.
+
+| Field | Notes |
+| --- | --- |
+| `id` | Required. 2 to 40 characters of `a-z`, `0-9`, `_`. Upper case becomes lower case; spaces, `-` and `.` become `_`. |
+| `name` | At most 64 characters (defaults to the id). |
+| `version` | Text, at most 32 characters (default `1.0`). |
+| `author`, `description` | Text: at most 64 and 2000 characters. |
+| `kind` | `"client"` (only changes this PC) or `"gameplay"` (must match the host's in co-op). Default `client`. |
+| `entry` | A `.gd` script inside the mod. If left out, `main.gd` is used when the mod has one. |
+| `mod_api` | Integer. The current API is `1`. A mod made for a newer API is refused. |
+| `game_version` | Optional text. |
+| `tags` | Workshop tags: UI, Items, Weapons, Vehicles, Characters, Clothing, World, Audio, Visuals, Quality of Life, Translations. |
+| `dependencies`, `requires_features`, `priority`, `permissions`, `patches`, `workshop_id` | Optional. |
+
+**Replacing game files.** A file under `replace/<game path>` is used instead of the game's file at that path. For example, `replace/assets/Community/Graffiti/tuffd.png` replaces `res://assets/Community/Graffiti/tuffd.png`. Plain `.png`, `.ogg` and so on are imported automatically. Replacing a `.gd`, `.tscn`, `.tres` or `.res` makes the mod gameplay. Replacements apply after a restart.
+
+**Code.** The entry script must extend `Node`. The loader adds it as a node and calls `_mod_init(hood, mod)`. `hood` is the modding API, and `mod` is the manifest plus `_dir` (the mod's folder). An optional `_mod_settings(box, hood)` adds a settings card in the MODS window.
+
+API calls these mods use:
+- `hood.items.derive(base_id: StringName, new_id: StringName, props: Dictionary, mod_id: String)` copies an item. A `"*1.6"` value multiplies the base item's value.
+- `hood.weapons.give_and_equip(id: StringName, ammo: int)`: host only.
+- `hood.ui.toast(text: String, kind: int)`: 0 info, 1 good, 2 warn, 3 error.
+- `hood.player_ready`: a signal, emitted when the local player spawns.
+- `hood.log_info(msg, mod_id)`: writes to `mods_log.txt`.
+
+Other API areas: `hood.vehicles`, `hood.phone`, `hood.quests`, `hood.jobs`, `hood.world`, `hood.assets`, `hood.net`.
+
+Custom Liveries uses plain Godot instead of `hood.vehicles`. It treats any `VehicleBody3D`, or any node in a `vehicle`, `vehicles`, `car` or `cars` group, as a vehicle, and it changes only its own copies of the vehicle's materials.
+
+**Safety.** The game scans every mod's files. A mod that runs code or replaces game files needs the player's OK. Native code, `override.cfg` and `project.godot` are never allowed. `--no-mods` starts the game without mods.
