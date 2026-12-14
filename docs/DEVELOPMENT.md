@@ -6,7 +6,7 @@ How the mods are built, checked, tested and released, plus notes on HOOD's mod f
 
 | Path | What it is |
 | --- | --- |
-| `custom_liveries/`, `street_sweeper/`, `street_arsenal/`, `drip_graffiti/`, `chrome_graffiti/` | One folder per mod. Each has a `mod.json`, a `CHANGELOG.md`, and its code (`main.gd`) or replacement files (`replace/...`). |
+| `custom_liveries/`, `custom_graffiti/`, `street_sweeper/`, `street_arsenal/`, `drip_graffiti/`, `chrome_graffiti/` | One folder per mod. Each has a `mod.json`, a `CHANGELOG.md`, and its code (`main.gd`) or replacement files (`replace/...`). |
 | `tools/check_mods.py` | Checks every mod against the loader's rules. This is the release gate. |
 | `tools/package.py` | Builds one release zip per mod. |
 | `tools/make_tag.py` | Draws the graffiti tag images. |
@@ -114,6 +114,6 @@ API calls these mods use:
 
 Other API areas: `hood.vehicles`, `hood.phone`, `hood.quests`, `hood.jobs`, `hood.world`, `hood.assets`, `hood.net`.
 
-Custom Liveries uses plain Godot instead of `hood.vehicles`. It treats any `VehicleBody3D`, or any node in a `vehicle`, `vehicles`, `car` or `cars` group, as a vehicle, and it changes only its own copies of the vehicle's materials.
+Custom Graffiti finds graffiti by the texture's game path (`res://assets/Community/Graffiti/<design>.png`) in decals, `Sprite3D`s and mesh or shader materials, and swaps in the player's art on copies. Custom Liveries uses plain Godot instead of `hood.vehicles`. It treats any `VehicleBody3D`, or any node in a `vehicle`, `vehicles`, `car` or `cars` group, as a vehicle, and it changes only its own copies of the vehicle's materials.
 
 **Safety.** The game scans every mod's files. A mod that runs code or replaces game files needs the player's OK. Native code, `override.cfg` and `project.godot` are never allowed. `--no-mods` starts the game without mods.

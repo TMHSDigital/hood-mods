@@ -1,10 +1,11 @@
 # HOOD Mods
 
-Five mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, new graffiti and paint jobs you design yourself.
+Six mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti and paint jobs you design yourself.
 
 | Mod | Type | What it adds |
 | --- | --- | --- |
 | [Custom Liveries](#custom-liveries) | Visual | Paint your own vehicle skins and colours. |
+| [Custom Graffiti](#custom-graffiti) | Visual | Put your own art on the town's graffiti walls. |
 | [Street Sweeper](#street-sweeper) | Gameplay | A harder-hitting shotgun with a 12-shell magazine. |
 | [Street Arsenal](#street-arsenal) | Gameplay | An upgraded pistol and an upgraded rifle. |
 | [Drip Graffiti](#drip-graffiti-and-chrome-graffiti) | Visual | A bright, drippy graffiti tag on walls around town. |
@@ -31,7 +32,7 @@ Built for HOOD 0.14.38 (mod API 1).
 3. **Copy in the mods you want.** Copy each mod's folder (for example `street_sweeper`) from the download into the mods folder. Copy the whole folder, not just the files inside it.
 4. **Turn them on.** Back in HOOD, open **MODS** and switch the mods on.
 5. **Allow and restart when asked.**
-   - Mods that run code (Custom Liveries, Street Sweeper, Street Arsenal) ask for your permission the first time.
+   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal) ask for your permission the first time.
    - The graffiti mods change a game image, so the game asks you to restart.
 
 ## The mods
@@ -70,6 +71,28 @@ If a part has both a skin and a colour file, the skin wins. To go back to the or
 **Good to know:**
 - Liveries only change your own screen. Other players see the normal paint unless they have the same files.
 - Images can be up to 4096 x 4096. Anything that can't be read shows a warning and keeps the original paint. The reason is in `mods_log.txt`.
+
+### Custom Graffiti
+
+Replace any of the town's graffiti with your own art, with no restart needed.
+
+1. Turn the mod on and walk around town. Each graffiti design you pass is saved in `_originals`, so you can see its name and size.
+2. Open the graffiti folder: **MODS > Custom Graffiti > Open graffiti folder**. (It's `%APPDATA%\Godot\app_userdata\HOOD\graffiti`.)
+3. Make your art as a PNG with a transparent background, the same size as the original (or at least the same shape, so it doesn't stretch).
+4. Save it in the graffiti folder, named after the design it replaces:
+
+   ```
+   graffiti/
+     _originals/tuffd.png   <- the game's design, for reference
+     tuffd.png              <- your art: replaces "tuffd" everywhere it appears
+     _everywhere.png        <- optional: your art on every other design
+   ```
+
+5. The walls update within a second of saving. Delete your file to bring the original back.
+
+**Settings:** turn your graffiti on or off, turn saving originals on or off, turn live updates on or off, open the folder, or reload by hand.
+
+Custom Graffiti only changes your own screen, and it works alongside the graffiti mods below: your art wins where you have some.
 
 ### Street Sweeper
 
@@ -111,20 +134,20 @@ Turn on **only one** of the two, because both replace the same image.
 | Mod | Everyone needs it? | Notes |
 | --- | --- | --- |
 | Street Sweeper, Street Arsenal | **Yes.** The lobby checks this. | Only the host gets the guns on spawn, so only the host's gift settings count. |
-| Custom Liveries, the graffiti mods | No | They only change your own screen. |
+| Custom Liveries, Custom Graffiti, the graffiti mods | No | They only change your own screen. |
 
 ## Troubleshooting
 
 - **A mod doesn't show up.** Make sure you copied the mod's folder itself, so the mods folder contains `street_sweeper/mod.json`, not just `mod.json`.
 - **A mod doesn't load.** The reason is shown in the MODS window and written to `%APPDATA%\Godot\app_userdata\HOOD\mods_log.txt`.
-- **The graffiti didn't change.** Restart the game after turning the mod on, and check that only one graffiti mod is on.
+- **The graffiti didn't change.** For Drip or Chrome Graffiti, restart the game after turning the mod on, and turn on only one of them. For Custom Graffiti, check that your file is named exactly like the design in `_originals` (for example `tuffd.png`).
 - **My livery doesn't show.** Check that the folder and file names match the template exactly (`liveries/<vehicle>/<part>.png`), then click **Reload liveries**. Any problem with the file is shown as a warning.
 - **In first person, the new guns look like the normal ones.** That's expected. The game's animated first-person arms only work with its own guns, so the new guns show the held model instead. They fire, reload and use ammo normally.
 - **Start without any mods:** launch HOOD with `--no-mods`.
 
 ## Uninstall
 
-Delete the mod's folder from the mods folder. Custom Liveries keeps your paint files in the `liveries` folder; delete it too if you don't want them.
+Delete the mod's folder from the mods folder. Custom Liveries and Custom Graffiti keep your files in the `liveries` and `graffiti` folders; delete those too if you don't want them.
 
 ## For modders
 

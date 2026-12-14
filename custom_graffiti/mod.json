@@ -1,0 +1,12 @@
+{
+	"id": "custom_graffiti",
+	"name": "Custom Graffiti",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Put your own art on the town's graffiti spots, with no restart needed. Drop a PNG named after a graffiti design into your graffiti folder, or use _everywhere.png for one tag on every wall. The mod saves each original design you walk past so you can see its size. Save a file and the walls update right away. Open the folder from this mod's settings card. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "World"]
+}
