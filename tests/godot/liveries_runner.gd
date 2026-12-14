@@ -151,6 +151,8 @@ func _run() -> void:
 	await _shared_material()
 	await _reload()
 	await _shader_material()
+	await _live_reload()
+	await _cache_and_warnings()
 	await _card()
 	print("USERDIR ", OS.get_user_data_dir())
 	print("DONE ", failures)
@@ -363,10 +365,10 @@ func _card() -> void:
 	mod._mod_settings(box, Hood.new())
 	var toggles := box.find_children("*", "CheckBox", true, false)
 	var buttons := box.find_children("*", "Button", true, false).filter(func(b): return not (b is CheckBox))
-	check("card has two toggles (both on) and two buttons",
-		toggles.size() == 2 and toggles.all(func(t): return t.button_pressed) and buttons.size() == 2,
+	check("card has three toggles (all on) and two buttons",
+		toggles.size() == 3 and toggles.all(func(t): return t.button_pressed) and buttons.size() == 2,
 		"toggles=%d buttons=%d" % [toggles.size(), buttons.size()])
-	if toggles.size() == 2:
+	if toggles.size() == 3:
 		toggles[0].button_pressed = false
 		var cfg := ConfigFile.new()
 		check("turning liveries off is saved", cfg.load("user://mod_settings/custom_liveries.cfg") == OK
@@ -377,7 +379,85 @@ func _card() -> void:
 		mod2._mod_settings(box2, Hood.new())
 		var t2 := box2.find_children("*", "CheckBox", true, false)
 		check("a new instance shows the saved toggles", not t2[0].button_pressed and t2[1].button_pressed)
+		toggles[2].button_pressed = false
+		cfg = ConfigFile.new()
+		check("turning live updates off is saved", cfg.load("user://mod_settings/custom_liveries.cfg") == OK
+			and cfg.get_value("liveries", "watch_changes") == false)
 		mod2.free()
 		box2.free()
 	mod.free()
 	box.free()
+
+
+func _live_reload() -> void:
+	fresh()
+	var hood := Hood.new()
+	var mod := start_mod(hood)
+	var v := make_vehicle("Car", "res://v/sedan.tscn")
+	await spawn(v)
+	check("the watcher runs about once a second",
+		mod.get_node_or_null("WatchLiveries") is Timer and is_equal_approx(mod.get_node("WatchLiveries").wait_time, 1.0)
+		and not mod.get_node("WatchLiveries").is_stopped())
+	mod._poll_changes()
+	check("no file changes: nothing repainted and no toast", tex_colour(body_mat(v)).is_equal_approx(Color.RED)
+		and not hood.ui.toasts.any(func(t): return "updated" in t[0]), str(hood.ui.toasts))
+	write_png(ROOT + "/sedan/Body_s0.png", solid(Color.GREEN))
+	mod._poll_changes()
+	check("a new skin file is applied live", tex_colour(body_mat(v)).is_equal_approx(Color.GREEN))
+	check("a live update shows a toast", hood.ui.toasts.any(func(t): return "paint updated" in t[0]), str(hood.ui.toasts))
+	write_png(ROOT + "/sedan/Body_s0.png", solid(Color.BLUE, 8))  # a different size, so the stamp changes
+	mod._poll_changes()
+	check("an edited skin file is applied live", tex_colour(body_mat(v)).is_equal_approx(Color.BLUE))
+	write_png(ROOT + "/_templates/sedan/Body_s0.png", solid(Color.YELLOW, 16))
+	write_png(ROOT + "/_templates/stray.png", solid(Color.YELLOW, 16))
+	hood.ui.toasts.clear()
+	mod._poll_changes()
+	check("template changes don't trigger a repaint", hood.ui.toasts.is_empty(), str(hood.ui.toasts))
+	DirAccess.remove_absolute(ROOT + "/sedan/Body_s0.png")
+	mod._poll_changes()
+	check("deleting a skin file restores the paint live", tex_colour(body_mat(v)).is_equal_approx(Color.RED))
+	write_settings(true, true)
+	write_text("user://mod_settings/custom_liveries.cfg",
+		"[liveries]\nenabled=true\nexport_templates=true\nwatch_changes=false\n")
+	mod._load_settings()
+	write_png(ROOT + "/sedan/Body_s0.png", solid(Color.GREEN, 4))
+	mod._poll_changes()
+	check("with live updates off, saving a file changes nothing", tex_colour(body_mat(v)).is_equal_approx(Color.RED))
+	await cleanup([v, mod])
+
+
+func _cache_and_warnings() -> void:
+	fresh()
+	write_png(ROOT + "/sedan/Body_s0.png", solid(Color.GREEN))
+	write_text(ROOT + "/van/Body_s0.png", "not a png")
+	var hood := Hood.new()
+	var mod := start_mod(hood)
+	var a := make_vehicle("Car", "res://v/sedan.tscn")
+	var b := make_vehicle("Car2", "res://v/sedan.tscn")
+	await spawn(a)
+	await spawn(b)
+	var ta: Texture2D = (body_mat(a) as BaseMaterial3D).albedo_texture
+	var tb: Texture2D = (body_mat(b) as BaseMaterial3D).albedo_texture
+	check("cars of the same model share one loaded skin", ta != null and ta == tb)
+	var vans := []
+	for n in 3:
+		var van := make_vehicle("Van%d" % n, "res://v/van.tscn")
+		vans.append(van)
+		await spawn(van)
+	var count := func(): return hood.logs.filter(func(l): return "can't read" in l).size()
+	check("a broken file is reported once, not once per vehicle", count.call() == 1, str(hood.logs))
+	mod.reload()
+	check("after a reload the problem is reported again (once)", count.call() == 2, str(hood.logs))
+	write_png(ROOT + "/sedan/Body_s0.png", solid(Color.BLUE, 8))
+	mod.reload()
+	check("a changed skin file is read again", tex_colour(body_mat(a)).is_equal_approx(Color.BLUE)
+		and (body_mat(a) as BaseMaterial3D).albedo_texture != ta)
+	# With live updates off, a car spawning after an edit still gets the new skin.
+	write_text("user://mod_settings/custom_liveries.cfg",
+		"[liveries]\nenabled=true\nexport_templates=true\nwatch_changes=false\n")
+	mod.reload()
+	write_png(ROOT + "/sedan/Body_s0.png", solid(Color.YELLOW, 16))
+	var c := make_vehicle("Car3", "res://v/sedan.tscn")
+	await spawn(c)
+	check("a car spawned after an edit (no reload) gets the edited skin", tex_colour(body_mat(c)).is_equal_approx(Color.YELLOW))
+	await cleanup([a, b, c, mod] + vans)

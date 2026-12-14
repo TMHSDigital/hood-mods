@@ -1,9 +1,9 @@
 {
 	"id": "custom_liveries",
 	"name": "Custom Liveries",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"author": "TMHSDigital",
-	"description": "Paint your own vehicle skins. The first time you see a vehicle, the mod saves paint templates of its parts to your liveries folder. Paint over a template, or drop in a colour file, and it shows on every car of that model. Open the folder from this mod's settings card. Only your own screen changes.",
+	"description": "Paint your own vehicle skins. The first time you see a vehicle, the mod saves paint templates of its parts to your liveries folder. Paint over a template, or drop in a colour file, and it shows on every car of that model. Save a file and the paint updates in game right away. Open the folder from this mod's settings card. Only your own screen changes.",
 	"entry": "main.gd",
 	"kind": "client",
 	"mod_api": 1,

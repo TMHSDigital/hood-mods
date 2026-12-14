@@ -54,7 +54,7 @@ Design your own paint jobs. Each vehicle model can have its own skin, and every 
    ```
 
 5. Paint over your copy in any image editor (Paint.NET, GIMP, Photoshop, Krita…) and save it as PNG. Keep the same size and layout, so your design lines up with the car.
-6. In the game, click **Reload liveries** in the mod's settings, or get in a new car.
+6. Save the file. The paint updates in game within a second, so you can keep the game and your editor open side by side and tweak as you go.
 
 **A plain colour instead of a skin:** next to where the skin would go, create a text file named after the part, ending in `.color`, and put a colour code in it:
 
@@ -63,9 +63,9 @@ Design your own paint jobs. Each vehicle model can have its own skin, and every 
 | `#1e90ff` | Tints the part blue and keeps its details (dirt, panel lines, decals). |
 | `#1e90ff flat` | Paints the part solid blue. |
 
-If a part has both a skin and a colour file, the skin wins. To go back to the original paint, delete your file and reload.
+If a part has both a skin and a colour file, the skin wins. To go back to the original paint, delete your file.
 
-**Settings:** turn liveries on or off, turn template saving on or off, open the folder, reload.
+**Settings:** turn liveries on or off, turn template saving on or off, turn live updates on or off, open the folder, or reload everything by hand.
 
 **Good to know:**
 - Liveries only change your own screen. Other players see the normal paint unless they have the same files.
