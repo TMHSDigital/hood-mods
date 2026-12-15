@@ -1,0 +1,12 @@
+{
+	"id": "street_grade",
+	"name": "Street Grade",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Colour-grade the whole game picture. Pick a look in this mod's settings card: Vivid (punchy colour), Noir (near black and white), Sunset (warm and soft) or Night Neon (cool and saturated), or Off for the game's own look. An Intensity slider blends from the game's look to the preset. Changes show right away, with no restart, and the game's own look comes back exactly when you pick Off or turn the mod off. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals"]
+}
