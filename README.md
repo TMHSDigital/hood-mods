@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml)
 
-Twenty-two mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics and flipping back over, colour grading, rain, handling presets, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
+Twenty-six mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics, flipping back over and cruise control, stunt ramps, colour grading, rain, light trails, handling presets, a field-of-view setting, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
 
 | Mod | Type | What it adds |
 | --- | --- | --- |
@@ -16,10 +16,14 @@ Twenty-two mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), ma
 | [Street Nitro](#street-nitro) | Gameplay | Hold a key while you drive for a nitro boost from a refilling tank. |
 | [Street Hop](#street-hop) | Gameplay | Lowrider-style hydraulics: tap a key while you drive and the car bounces. |
 | [Street Flip](#street-flip) | Gameplay | Press a key to put your car back on its wheels when it ends up on its roof or side. |
+| [Street Cruise](#street-cruise) | Gameplay | Cruise control: press a key while you drive and the car holds its speed. |
+| [Street Ramps](#street-ramps) | Gameplay | Press a key to drop a striped stunt ramp ahead of you. |
 | [Street Gravity](#street-gravity) | Gameplay | Light, Moon, Heavy or custom gravity for the whole world. |
 | [Street Grade](#street-grade) | Visual | Colour-grading presets for the whole picture, from punchy to noir. |
 | [Street Glow](#street-glow) | Visual | Neon underglow under the car you're driving, or under every car. |
 | [Street Rain](#street-rain) | Visual | Client-side rain from drizzle to storm, with an optional light haze. |
+| [Street Trails](#street-trails) | Visual | Glowing light trails behind cars, like tail lights in a long-exposure photo. |
+| [Street FOV](#street-fov) | Visual | Your own field of view on foot and in a car, with an optional speed kick. |
 | [Dash Speedo](#dash-speedo) | Interface | A small speedometer while you drive. |
 | [Street Compass](#street-compass) | Interface | A compass strip that turns with the camera. |
 | [Street Shots](#street-shots) | Interface | A screenshot key that saves PNGs, with the HUD hidden if you like. |
@@ -50,7 +54,7 @@ Built for HOOD 0.14.38 (mod API 1).
 3. **Copy in the mods you want.** Copy each mod's folder (for example `street_sweeper`) from the download into the mods folder. Copy the whole folder, not just the files inside it.
 4. **Turn them on.** Back in HOOD, open **MODS** and switch the mods on.
 5. **Allow and restart when asked.**
-   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Gravity, Street Grade, Street Glow, Street Rain, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix) ask for your permission the first time.
+   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Cruise, Street Ramps, Street Gravity, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix) ask for your permission the first time.
    - The graffiti mods change a game image, so the game asks you to restart.
 
 ## The mods
@@ -234,6 +238,35 @@ Put your car back on its wheels. When the car you drive ends up on its roof or i
 - The game doesn't tell mods which car you're in, so the mod works it out the same way Dash Speedo does. Only the car you drive is ever moved.
 - Everyone in co-op needs the mod. Each player flips only the car they drive; whether a client's flip shows for others depends on how the game syncs cars.
 
+### Street Cruise
+
+Cruise control for your car. While you drive, press the cruise key (**C** by default) and the car holds the speed you're going, on flat roads and up and down hills. Hold the gas to pass, then let go and it eases back to the set speed. A short message tells you when cruise is set and when it turns off.
+
+**Settings:** turn it on or off, pick the cruise key (C, V, L or Caps Lock), and set an optional **Top cruise speed** (None, 50, 80, 100 or 130 km/h). Changes apply right away.
+
+**Good to know:**
+- It won't set below about 10 km/h or while you're reversing, and it never holds more than about 215 km/h.
+- It turns off when you press the key again, brake, get out, get stuck at under half the set speed for a second, or switch to another window.
+- It pushes the car gently along the way it faces: it speeds the car up or slows it down only a little at a time, so it never jerks the car.
+- The game doesn't tell mods its controls, so the mod treats W and Up as the gas and S, Down and Space as the brake. The car's own brake and reverse turn it off too.
+- The key does nothing while you're typing in a text box, such as chat. It doesn't replace any of the game's own bindings: if the game also uses your cruise key, both happen, so pick a free one.
+- The game doesn't tell mods which car you're in, so the mod works it out the same way Dash Speedo does.
+- Everyone in co-op needs the mod. Each player cruises only the car they drive; whether a client's cruise shows for others depends on how the game syncs cars.
+
+### Street Ramps
+
+Stunt ramps on demand. Press the ramp key (**J** by default) and a striped yellow-and-black ramp appears on the ground ahead of you: 3 m ahead facing where you look when you're on foot, or 10 m ahead facing the way the car points when you drive. Press the clear key (**K** by default) to remove all your ramps.
+
+**Settings:** turn it on or off, pick the ramp key (J, U, Y or Insert) and the clear key (K, L, P or Delete), the ramp **Size** (Small, Medium or Large), and how many ramps to keep (1 to 10, 3 by default). Placing one more removes the oldest. Changes apply right away.
+
+**Good to know:**
+- The ramps are built by the mod itself (no model files). They stand level, so on a hill one end may float a little or dip into the ground.
+- If there's no ground where the ramp would go, a warning shows and nothing is placed.
+- A new size applies to the next ramp; ramps already placed keep theirs.
+- Turning the mod off removes your ramps, and so does loading a new area.
+- The keys do nothing while you're typing in a text box, such as chat. R isn't offered. If the game also uses a key you pick, both happen, so pick a free one.
+- Everyone in co-op needs the mod. Ramps are placed in your own game only, so other players don't see or hit them.
+
 ### Street Gravity
 
 Changes how hard everything falls. Pick a gravity in **MODS > Street Gravity** and it applies right away, with no restart, also to scenes and areas that load later.
@@ -310,6 +343,36 @@ The **Density** slider (10 to 100%) sets how many drops fall and how thick the h
 - The haze only changes the game's fog settings. The game's own fog comes back exactly when you pick Off, switch the haze off, or turn the mod off. Where the game already has fog, Street Rain only thickens and greys it a little.
 - It works together with Street Grade: Street Grade changes the colours, Street Rain the fog, and neither undoes the other.
 - If the game changes its fog while you play, Off puts back the values from when Street Rain first hazed that scene. Reloading the area or restarting brings the game's current ones back.
+
+### Street Trails
+
+Glowing light trails behind cars, like tail lights in a long-exposure photo. While a car drives faster than walking pace, two bright ribbons stream from its rear corners and slowly fade out. Changes apply right away, also to cars that show up later.
+
+**Settings:**
+- **Trails on**: switch the trails on or off.
+- **Cars**: *Only the car I'm driving* or *Every car*.
+- **Colour**: Red, Cyan, Magenta, Lime, Gold or Rainbow.
+- **Length**: how long a trail lasts, 0.5 to 6 seconds.
+- **Width**: 4 to 40 cm.
+
+**Good to know:**
+- It only changes your own screen. Other players don't see your trails.
+- To keep it light on your PC, at most 8 cars have trails at once (the ones nearest the camera), each with at most 120 trail points.
+- The mod never changes the game's cars, so it works next to Street Glow. Every trail is removed when you switch the trails or the mod off.
+- A car that's teleported or respawned starts a fresh trail instead of drawing a long line across the map.
+- "Only the car I'm driving" works out your car the same way as Street Glow.
+
+### Street FOV
+
+Your own field of view: one for on foot and one for driving, each from 50 to 110 degrees. An optional **Speed kick** widens the view a little as your car speeds up, and eases back as you slow down.
+
+**Settings:** turn it on or off, the **On foot** and **In a car** sliders (75° and 80° by default), the speed kick on or off and its **Strength**, and **Reset** to go back to the defaults. Changes apply right away.
+
+**Good to know:**
+- It only changes your own screen.
+- At 100% strength the speed kick adds up to 15°: it starts at about 20 km/h and is full from about 160 km/h. It's on at 50% by default.
+- Turning the mod off puts the game's own field of view back exactly. If the game changes its field of view while you play, the mod takes that as the game's new value.
+- The game doesn't tell mods which car you're in, so the mod works it out the same way Dash Speedo does.
 
 ### Dash Speedo
 
@@ -389,8 +452,10 @@ Turn on **only one** of the three, because they all replace the same image.
 | Street Nitro | **Yes.** The lobby checks this. | Each player boosts only the car they drive. |
 | Street Hop | **Yes.** The lobby checks this. | Each player hops only the car they drive. |
 | Street Flip | **Yes.** The lobby checks this. | Each player flips only the car they drive. |
+| Street Cruise | **Yes.** The lobby checks this. | Each player cruises only the car they drive. |
+| Street Ramps | **Yes.** The lobby checks this. | Each player's ramps are only in their own game: other players don't see them. |
 | Street Gravity | **Yes.** The lobby checks this. | The gravity isn't synced: everyone should pick the same gravity as the host. |
-| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
+| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
 | Street Mix | No | It only changes the sound on your own PC. |
 
 ## Troubleshooting
