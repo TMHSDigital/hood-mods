@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml)
 
-Six mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti and paint jobs you design yourself.
+Ten mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti, paint jobs you design yourself, colour grading and a speedometer.
 
 | Mod | Type | What it adds |
 | --- | --- | --- |
@@ -10,8 +10,12 @@ Six mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for 
 | [Custom Graffiti](#custom-graffiti) | Visual | Put your own art on the town's graffiti walls. |
 | [Street Sweeper](#street-sweeper) | Gameplay | A harder-hitting shotgun with a 12-shell magazine. |
 | [Street Arsenal](#street-arsenal) | Gameplay | An upgraded pistol and an upgraded rifle. |
-| [Drip Graffiti](#drip-graffiti-and-chrome-graffiti) | Visual | A bright, drippy graffiti tag on walls around town. |
-| [Chrome Graffiti](#drip-graffiti-and-chrome-graffiti) | Visual | The same tag in chrome. |
+| [Back Alley](#back-alley) | Gameplay | A fast-firing machine pistol and a hard-hitting marksman rifle. |
+| [Street Grade](#street-grade) | Visual | Colour-grading presets for the whole picture, from punchy to noir. |
+| [Dash Speedo](#dash-speedo) | Interface | A small speedometer while you drive. |
+| [Drip Graffiti](#drip-chrome-and-neon-graffiti) | Visual | A bright, drippy graffiti tag on walls around town. |
+| [Chrome Graffiti](#drip-chrome-and-neon-graffiti) | Visual | The same tag in chrome. |
+| [Neon Graffiti](#drip-chrome-and-neon-graffiti) | Visual | The same tag in glowing neon. |
 
 Built for HOOD 0.14.38 (mod API 1).
 
@@ -34,7 +38,7 @@ Built for HOOD 0.14.38 (mod API 1).
 3. **Copy in the mods you want.** Copy each mod's folder (for example `street_sweeper`) from the download into the mods folder. Copy the whole folder, not just the files inside it.
 4. **Turn them on.** Back in HOOD, open **MODS** and switch the mods on.
 5. **Allow and restart when asked.**
-   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal) ask for your permission the first time.
+   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Street Grade, Dash Speedo) ask for your permission the first time.
    - The graffiti mods change a game image, so the game asks you to restart.
 
 ## The mods
@@ -121,28 +125,76 @@ Two upgraded guns, built on the game's own pistol and rifle:
 
 When you spawn in as host or in single player, you get each one you don't already own. The mod's settings have a toggle for each gun. If a game update renames the base pistol or rifle, that one gun doesn't load (you'll see a message naming it), and the other still works.
 
-### Drip Graffiti and Chrome Graffiti
+### Back Alley
 
-Both replace one of the game's community graffiti designs with a hand-styled tag. It shows on the walls of the Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool.
+Two guns that trade one strength for another, built on the game's own pistol and rifle:
 
-![Drip Graffiti (left) and Chrome Graffiti (right) on a brick wall](docs/images/graffiti-preview.png)
+| | Buzzcut (machine pistol) | Long Haul (marksman rifle) |
+| --- | --- | --- |
+| Damage | 0.7x | 2.2x |
+| Magazine | 2.5x | 0.5x |
+| Fire rate | about 2.2x as fast | half as fast |
+| Spawn gift | 60 rounds | 30 rounds |
 
-*Left: Drip Graffiti (hot pink to yellow fill, cyan drips). Right: Chrome Graffiti (silver fill, hot-magenta drips).*
+The Buzzcut hits lighter but empties a long mag fast. The Long Haul hits more than twice as hard per shot, with half the mag and a slow trigger.
 
-Turn on **only one** of the two, because both replace the same image.
+When you spawn in as host or in single player, you get each one you don't already own. The mod's settings have a toggle for each gun. If a game update renames the base pistol or rifle, that one gun doesn't load (you'll see a message naming it), and the other still works.
+
+### Street Grade
+
+Give the whole game a new look. Pick a preset in **MODS > Street Grade**, and the picture changes right away, with no restart.
+
+| Preset | Look | Brightness | Contrast | Saturation | Tint |
+| --- | --- | --- | --- | --- | --- |
+| Off | The game's own look | – | – | – | – |
+| Vivid | Punchy colour | +4% | +15% | +45% | none |
+| Noir | Near black and white, hard shadows | −4% | +40% | almost none | none |
+| Sunset | Warm, a little brighter, soft | +8% | −8% | +12% | warm orange |
+| Night Neon | Cool, saturated, a little darker | −12% | +12% | +35% | cool blue |
+
+The **Intensity** slider (0 to 100%) blends from the game's look to the preset, so you can go subtle. At 0%, or on Off, the game's own look is back exactly. It's also put back when you turn the mod off.
+
+**Settings:** pick a preset and set its intensity. The mod starts on Vivid at 100%.
+
+**Good to know:**
+- Street Grade only changes your own screen.
+- It grades the 3D picture through the game's environment settings. The HUD, menus and phone aren't changed.
+- If the game already uses its own colour correction somewhere, that wins over the warm or cool tint there. Brightness, contrast and saturation still change.
+- If the game changes these same environment settings while you play (for example a day-night effect), Off puts back the values from when Street Grade first graded that scene. Reloading the area or restarting brings the game's current ones back.
+
+### Dash Speedo
+
+A small speedometer in a corner of your screen while you drive. It hides when you get out.
+
+**Settings:** turn it on or off, switch between km/h and mph, and choose the corner: top left, top right, bottom left or bottom right. Changes apply right away.
+
+**Good to know:**
+- It only changes your own screen.
+- It updates ten times a second, so it costs almost nothing.
+- The game doesn't tell mods which car you're in, so the mod works it out. It trusts a car that names you as its driver. Otherwise it picks the car your camera is mounted in or following. A car you're standing next to, or one driving past you, doesn't count. Shortly after you get out, it can sometimes keep showing **0 km/h** until you walk away or the camera moves.
+
+### Drip, Chrome and Neon Graffiti
+
+All three replace the same community graffiti design with a hand-styled tag. It shows on the walls of the Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool.
+
+![Drip Graffiti (left), Chrome Graffiti (middle) and Neon Graffiti (right) on a brick wall](docs/images/graffiti-preview.png)
+
+*Left: Drip Graffiti (hot pink to yellow fill, cyan drips). Middle: Chrome Graffiti (silver fill, hot-magenta drips). Right: Neon Graffiti (electric blue to violet fill, acid-green drips).*
+
+Turn on **only one** of the three, because they all replace the same image.
 
 ## Playing co-op
 
 | Mod | Everyone needs it? | Notes |
 | --- | --- | --- |
-| Street Sweeper, Street Arsenal | **Yes.** The lobby checks this. | Only the host gets the guns on spawn, so only the host's gift settings count. |
-| Custom Liveries, Custom Graffiti, the graffiti mods | No | They only change your own screen. |
+| Street Sweeper, Street Arsenal, Back Alley | **Yes.** The lobby checks this. | Only the host gets the guns on spawn, so only the host's gift settings count. |
+| Custom Liveries, Custom Graffiti, Street Grade, Dash Speedo, the graffiti mods | No | They only change your own screen. |
 
 ## Troubleshooting
 
 - **A mod doesn't show up.** Make sure you copied the mod's folder itself, so the mods folder contains `street_sweeper/mod.json`, not just `mod.json`.
 - **A mod doesn't load.** The reason is shown in the MODS window and written to `%APPDATA%\Godot\app_userdata\HOOD\mods_log.txt`.
-- **The graffiti didn't change.** For Drip or Chrome Graffiti, restart the game after turning the mod on, and turn on only one of them. For Custom Graffiti, check that your file is named exactly like the design in `_originals` (for example `tuffd.png`).
+- **The graffiti didn't change.** For Drip, Chrome or Neon Graffiti, restart the game after turning the mod on, and turn on only one of them. For Custom Graffiti, check that your file is named exactly like the design in `_originals` (for example `tuffd.png`).
 - **My livery doesn't show.** Check that the folder and file names match the template exactly (`liveries/<vehicle>/<part>.png`), then click **Reload liveries**. Any problem with the file is shown as a warning.
 - **In first person, the new guns look like the normal ones.** That's expected. The game's animated first-person arms only work with its own guns, so the new guns show the held model instead. They fire, reload and use ammo normally.
 - **Start without any mods:** launch HOOD with `--no-mods`.

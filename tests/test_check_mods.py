@@ -302,7 +302,9 @@ class GraffitiStylesTest(CheckModsCase):
 
     def test_repo_graffiti_mods_say_to_turn_on_only_one(self):
         # They all replace the same image, so only one of them can show.
-        for folder in ("chrome_graffiti", "neon_graffiti"):
+        mapping = json.loads((ROOT / "tools/graffiti_styles.json").read_text())
+        self.assertGreater(len(mapping), 1)
+        for folder in sorted(mapping):
             with self.subTest(mod=folder):
                 manifest = json.loads((ROOT / folder / "mod.json").read_text(encoding="utf-8"))
                 self.assertIn("turn on only one", manifest["description"])

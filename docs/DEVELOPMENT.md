@@ -6,7 +6,7 @@ How the mods are built, checked, tested and released, plus notes on HOOD's mod f
 
 | Path | What it is |
 | --- | --- |
-| `custom_liveries/`, `custom_graffiti/`, `street_sweeper/`, `street_arsenal/`, `drip_graffiti/`, `chrome_graffiti/` | One folder per mod. Each has a `mod.json`, a `CHANGELOG.md`, and its code (`main.gd`) or replacement files (`replace/...`). |
+| `custom_liveries/`, `custom_graffiti/`, `street_sweeper/`, `street_arsenal/`, `back_alley/`, `street_grade/`, `dash_speedo/`, `drip_graffiti/`, `chrome_graffiti/`, `neon_graffiti/` | One folder per mod. Each has a `mod.json`, a `CHANGELOG.md`, and its code (`main.gd`) or replacement files (`replace/...`). |
 | `tools/check_mods.py` | Checks every mod against the loader's rules. This is the release gate. |
 | `tools/package.py` | Builds one release zip per mod. |
 | `tools/make_tag.py` | Draws the graffiti tag images. |
@@ -68,12 +68,14 @@ gh release create v1.0.0 dist/*.zip --title "v1.0.0"
 ```
 python tools/make_tag.py drip_graffiti/replace/assets/Community/Graffiti/tuffd.png
 python tools/make_tag.py chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png --style chrome
+python tools/make_tag.py neon_graffiti/replace/assets/Community/Graffiti/tuffd.png --style neon
 ```
 
 `--style` picks the colours. The shape, drips and speckle are the same in every style. To add a style:
 1. add it to `STYLES` in `tools/make_tag.py`;
 2. make a new client mod with the image;
-3. list the mod and its style in `tools/graffiti_styles.json`.
+3. list the mod and its style in `tools/graffiti_styles.json`;
+4. add its image to `TAGS` in `tools/make_preview.py` and rerun it.
 
 The default font path is `C:/Windows/Fonts/impact.ttf`; elsewhere, pass `--font /path/to/impact.ttf`.
 
