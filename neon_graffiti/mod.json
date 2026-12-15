@@ -1,0 +1,11 @@
+{
+	"id": "neon_graffiti",
+	"name": "Neon Graffiti",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Replaces the 'tuffd' community graffiti with a neon graffiti tag: an electric-blue to violet fill, acid-green drips and lime overspray. It shows on the walls of Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool. It is an alternative to Drip Graffiti and Chrome Graffiti: turn on only one of the three, because all of them replace the same image.",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals"]
+}

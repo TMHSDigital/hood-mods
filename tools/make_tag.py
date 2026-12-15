@@ -1,8 +1,9 @@
-"""Draws the graffiti tag used by the graffiti mods (drip_graffiti, chrome_graffiti).
+"""Draws the graffiti tag used by the graffiti mods (drip_graffiti, chrome_graffiti, neon_graffiti).
 
-Usage: python tools/make_tag.py <out.png> [--style classic|chrome] [--font PATH]
+Usage: python tools/make_tag.py <out.png> [--style classic|chrome|neon] [--font PATH]
   classic (default): drip_graffiti/replace/assets/Community/Graffiti/tuffd.png
   chrome:            chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png
+  neon:              neon_graffiti/replace/assets/Community/Graffiti/tuffd.png
 Which style each mod uses is listed in tools/graffiti_styles.json.
 Needs Pillow (pip install pillow) and the Impact font (default C:/Windows/Fonts/impact.ttf;
 on Linux or macOS pass --font, e.g. the msttcorefonts or Microsoft Office copy of impact.ttf).
@@ -11,8 +12,8 @@ Output: 1024x1024 RGBA PNG with a transparent background (same size as the game 
 import argparse,os,sys,random
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 # Colours per style. Shapes, drips and speckle come from the same seeded random
-# sequence in every style, so only the colours differ. classic must stay as is:
-# the committed drip_graffiti image is checked against it pixel for pixel.
+# sequence in every style, so only the colours differ. Don't change a style once
+# its mod is released: each committed image is checked against it pixel for pixel.
 STYLES={
     "classic":{  # hot pink -> orange -> yellow fill, cyan outline, near-black shadow
         "fill":[(0,(255,40,170)),(0.5,(255,120,20)),(1,(255,235,30))],
@@ -20,6 +21,9 @@ STYLES={
     "chrome":{   # bright silver -> steel fill, hot magenta outline, deep purple shadow
         "fill":[(0,(250,250,255)),(0.45,(175,185,200)),(0.55,(120,130,150)),(1,(215,220,235))],
         "outline":(255,30,170),"shadow":(35,5,50),"highlight":(255,255,255),"speckle":(255,30,170)},
+    "neon":{     # electric blue -> violet fill, acid green outline, near-black shadow, lime speckle
+        "fill":[(0,(30,200,255)),(0.5,(60,90,255)),(1,(170,40,255))],
+        "outline":(120,255,40),"shadow":(8,6,20),"highlight":(220,250,255),"speckle":(190,255,60)},
 }
 ap=argparse.ArgumentParser(description="Draw the graffiti tag (1024x1024 RGBA PNG).")
 ap.add_argument("out",help="output PNG path, e.g. drip_graffiti/replace/assets/Community/Graffiti/tuffd.png")

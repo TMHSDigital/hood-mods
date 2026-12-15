@@ -68,7 +68,7 @@ DROP = object()
 
 class ManifestRulesTest(CheckModsCase):
     def test_repo_manifests_pass(self):
-        for folder in ("drip_graffiti", "street_sweeper"):
+        for folder in ("drip_graffiti", "chrome_graffiti", "neon_graffiti", "street_sweeper"):
             with self.subTest(mod=folder):
                 self.quiet(check_mods.check_manifest, ROOT / folder)
                 self.assertEqual(check_mods.errors, [])
@@ -185,6 +185,7 @@ class ManifestRulesTest(CheckModsCase):
 FONT = Path("C:/Windows/Fonts/impact.ttf")
 CLASSIC = ROOT / "drip_graffiti/replace/assets/Community/Graffiti/tuffd.png"
 CHROME = ROOT / "chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png"
+NEON = ROOT / "neon_graffiti/replace/assets/Community/Graffiti/tuffd.png"
 
 
 @unittest.skipUnless(Image, "Pillow is not installed")
@@ -211,11 +212,14 @@ class TagImageTest(CheckModsCase):
     def test_committed_images_match_their_styles(self):
         self.assertEqual(self.image_errors(CLASSIC, "classic"), [])
         self.assertEqual(self.image_errors(CHROME, "chrome"), [])
+        self.assertEqual(self.image_errors(NEON, "neon"), [])
 
     @unittest.skipUnless(FONT.is_file(), "the Impact font is not installed")
     def test_image_checked_against_the_wrong_style_is_rejected(self):
         errs = self.image_errors(CHROME, "classic")
         self.assertTrue(any("differs from make_tag.py --style classic" in e for e in errs), errs)
+        errs = self.image_errors(NEON, "chrome")
+        self.assertTrue(any("differs from make_tag.py --style chrome" in e for e in errs), errs)
 
     @unittest.skipUnless(FONT.is_file(), "the Impact font is not installed")
     def test_recoloured_image_with_the_same_shape_is_rejected(self):
@@ -295,6 +299,13 @@ class GraffitiStylesTest(CheckModsCase):
         mapping = json.loads((ROOT / "tools/graffiti_styles.json").read_text())
         images = {p.relative_to(ROOT).parts[0] for p in ROOT.glob(f"*/{check_mods.GRAFFITI_DIR}/*.png")}
         self.assertEqual(set(mapping), images)
+
+    def test_repo_graffiti_mods_say_to_turn_on_only_one(self):
+        # They all replace the same image, so only one of them can show.
+        for folder in ("chrome_graffiti", "neon_graffiti"):
+            with self.subTest(mod=folder):
+                manifest = json.loads((ROOT / folder / "mod.json").read_text(encoding="utf-8"))
+                self.assertIn("turn on only one", manifest["description"])
 
 
 def git(root, *args):

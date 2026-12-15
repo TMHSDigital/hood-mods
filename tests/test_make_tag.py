@@ -10,6 +10,7 @@ MAKE_TAG = ROOT / "tools/make_tag.py"
 FONT = Path("C:/Windows/Fonts/impact.ttf")
 CLASSIC = ROOT / "drip_graffiti/replace/assets/Community/Graffiti/tuffd.png"
 CHROME = ROOT / "chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png"
+NEON = ROOT / "neon_graffiti/replace/assets/Community/Graffiti/tuffd.png"
 
 try:
     from PIL import Image
@@ -35,9 +36,9 @@ class CliTest(unittest.TestCase):
 
     def test_unknown_style_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
-            run = make_tag(Path(tmp, "x.png"), "--style", "neon")
+            run = make_tag(Path(tmp, "x.png"), "--style", "plaid")
             self.assertEqual(run.returncode, 2)
-            self.assertIn("invalid choice: 'neon'", run.stderr)
+            self.assertIn("invalid choice: 'plaid'", run.stderr)
             self.assertFalse(Path(tmp, "x.png").exists())
 
     def test_missing_font_is_a_clear_error(self):
@@ -55,7 +56,8 @@ class StylesTest(unittest.TestCase):
         tmp = Path(cls.tmp.name)
         cls.default = tmp / "default.png"
         cls.chrome = tmp / "chrome.png"
-        for out, extra in ((cls.default, []), (cls.chrome, ["--style", "chrome"])):
+        cls.neon = tmp / "neon.png"
+        for out, extra in ((cls.default, []), (cls.chrome, ["--style", "chrome"]), (cls.neon, ["--style", "neon"])):
             run = make_tag(out, *extra)
             assert run.returncode == 0, run.stderr
 
@@ -69,14 +71,23 @@ class StylesTest(unittest.TestCase):
     def test_chrome_style_is_the_committed_chrome_tag(self):
         self.assertEqual(rgba(self.chrome).tobytes(), rgba(CHROME).tobytes())
 
+    def test_neon_style_is_the_committed_neon_tag(self):
+        self.assertEqual(rgba(self.neon).tobytes(), rgba(NEON).tobytes())
+
     def test_styles_share_the_shape(self):
-        self.assertEqual(rgba(self.default).getchannel("A").tobytes(), rgba(self.chrome).getchannel("A").tobytes())
+        shape = rgba(self.default).getchannel("A").tobytes()
+        for path in (self.chrome, self.neon):
+            with self.subTest(style=path.stem):
+                self.assertEqual(rgba(path).getchannel("A").tobytes(), shape)
 
     def test_styles_differ_in_colour(self):
-        self.assertNotEqual(rgba(self.default).convert("RGB").tobytes(), rgba(self.chrome).convert("RGB").tobytes())
+        styles = {p.stem: rgba(p).convert("RGB").tobytes() for p in (self.default, self.chrome, self.neon)}
+        for a, b in (("default", "chrome"), ("default", "neon"), ("chrome", "neon")):
+            with self.subTest(pair=(a, b)):
+                self.assertNotEqual(styles[a], styles[b])
 
     def test_output_is_1024_square_rgba(self):
-        for path in (self.default, self.chrome):
+        for path in (self.default, self.chrome, self.neon):
             with self.subTest(path=path.name):
                 with Image.open(path) as img:
                     self.assertEqual((img.size, img.mode), ((1024, 1024), "RGBA"))
