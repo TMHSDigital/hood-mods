@@ -1,0 +1,12 @@
+{
+	"id": "street_shots",
+	"name": "Street Shots",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "A screenshot key. Press F9 and the game picture is saved as a PNG in your street_shots/screenshots folder, named with the date and time, and never over an older shot. The settings card picks the key (F6 to F11 or Print Screen), can hide the HUD for the shot, saves at full or half size, shows a message after each shot, and opens the screenshots folder. Only your own PC changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Quality of Life", "Visuals"]
+}
