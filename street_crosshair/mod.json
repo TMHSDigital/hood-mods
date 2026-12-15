@@ -1,0 +1,12 @@
+{
+	"id": "street_crosshair",
+	"name": "Street Crosshair",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Your own crosshair in the centre of the screen. Pick a style (Cross, Dot, Circle, Cross + Dot or T-shape), a colour (presets or any colour you like), and its size, thickness, gap and opacity, with an optional dark outline so it stands out on bright walls. By default it shows only on foot and hides while you drive, when the mouse is free or a menu is open, and when there is no 3D camera. The settings card has a live preview, and changes apply right away. The game's own HUD isn't changed. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["UI", "Visuals"]
+}
