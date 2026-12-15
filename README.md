@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml)
 
-Fourteen mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti, paint jobs you design yourself, colour grading, handling presets, a speedometer, a compass and a volume mixer.
+Twenty-two mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics and flipping back over, colour grading, rain, handling presets, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
 
 | Mod | Type | What it adds |
 | --- | --- | --- |
@@ -14,12 +14,16 @@ Fourteen mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made
 | [Doorman](#doorman) | Gameplay | A sawed-off double-barrel: two shells that hit very hard up close. |
 | [Street Tune](#street-tune) | Gameplay | Handling presets for every car, from grippy to drifty. |
 | [Street Nitro](#street-nitro) | Gameplay | Hold a key while you drive for a nitro boost from a refilling tank. |
+| [Street Hop](#street-hop) | Gameplay | Lowrider-style hydraulics: tap a key while you drive and the car bounces. |
+| [Street Flip](#street-flip) | Gameplay | Press a key to put your car back on its wheels when it ends up on its roof or side. |
 | [Street Gravity](#street-gravity) | Gameplay | Light, Moon, Heavy or custom gravity for the whole world. |
 | [Street Grade](#street-grade) | Visual | Colour-grading presets for the whole picture, from punchy to noir. |
 | [Street Glow](#street-glow) | Visual | Neon underglow under the car you're driving, or under every car. |
+| [Street Rain](#street-rain) | Visual | Client-side rain from drizzle to storm, with an optional light haze. |
 | [Dash Speedo](#dash-speedo) | Interface | A small speedometer while you drive. |
 | [Street Compass](#street-compass) | Interface | A compass strip that turns with the camera. |
 | [Street Shots](#street-shots) | Interface | A screenshot key that saves PNGs, with the HUD hidden if you like. |
+| [Street Crosshair](#street-crosshair) | Interface | Your own crosshair in the middle of the screen, with a live preview. |
 | [Street Mix](#street-mix) | Audio | A volume slider for each of the game's sound channels, and mute in the background. |
 | [Drip Graffiti](#drip-chrome-and-neon-graffiti) | Visual | A bright, drippy graffiti tag on walls around town. |
 | [Chrome Graffiti](#drip-chrome-and-neon-graffiti) | Visual | The same tag in chrome. |
@@ -46,7 +50,7 @@ Built for HOOD 0.14.38 (mod API 1).
 3. **Copy in the mods you want.** Copy each mod's folder (for example `street_sweeper`) from the download into the mods folder. Copy the whole folder, not just the files inside it.
 4. **Turn them on.** Back in HOOD, open **MODS** and switch the mods on.
 5. **Allow and restart when asked.**
-   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Gravity, Street Grade, Street Glow, Dash Speedo, Street Compass, Street Shots, Street Mix) ask for your permission the first time.
+   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Gravity, Street Grade, Street Glow, Street Rain, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix) ask for your permission the first time.
    - The graffiti mods change a game image, so the game asks you to restart.
 
 ## The mods
@@ -201,6 +205,35 @@ A nitro boost for your car. While you drive, hold the boost key (**Left Shift** 
 - The game doesn't tell mods which car you're in, so the mod works it out the same way Dash Speedo does. Very rarely, right after you get out, it can still count you as in the car for a moment.
 - Everyone in co-op needs the mod. Each player boosts only the car they drive; whether a client's boost shows for others depends on how the game syncs cars.
 
+### Street Hop
+
+Lowrider-style hydraulics for your car. While you drive, tap the hop key (**H** by default) and the car bounces off the ground. Hold the key a moment longer for a bigger, charged hop: the hop fires when you let go, and holding for about a second makes it up to 1.6 times as strong.
+
+**Settings:** turn it on or off, pick the hop key (H, J, K, G or Caps Lock), set the **Hop strength** (10 to 100%), and choose whether holding the key charges a bigger hop. Changes apply right away.
+
+**Good to know:**
+- The hop always goes straight up, never sideways, even on a slope. Heavy and light cars hop about the same height; very heavy vehicles hop less.
+- It's capped: the biggest hop is under 3 m, and hops can't stack into a launch.
+- The car can't hop in mid-air: at least one wheel has to be on the ground. After each hop the key rests for under a second.
+- Space isn't offered because the game uses it. The key doesn't replace any of the game's own bindings: if the game also uses your hop key, both happen, so pick a free one.
+- The key does nothing while you're typing in a text box, such as chat.
+- The game doesn't tell mods which car you're in, so the mod works it out the same way Dash Speedo and Street Nitro do. Very rarely, right after you get out, it can still count you as in the car for a moment.
+- Everyone in co-op needs the mod. Each player hops only the car they drive; whether a client's hop shows for others depends on how the game syncs cars.
+
+### Street Flip
+
+Put your car back on its wheels. When the car you drive ends up on its roof or its side (or stuck tilted over, like nose down in a ditch) and has nearly stopped, press the flip key (**Backspace** by default). The car is lifted a little and set upright, still facing the same way, with no speed or spin left.
+
+**Settings:** turn it on or off, pick the flip key (Backspace, Insert, Home, End or Delete), and turn on **Auto flip**, which flips the car by itself once it has been upside down and still for a few seconds (2 to 15, 5 by default). Auto flip is off at first. Changes apply right away.
+
+**Good to know:**
+- It only flips a car that leans more than about 60 degrees, so a car tilted on a kerb or a bank is left alone.
+- If the car is already upright or still moving faster than about 11 km/h, the key says so in a short message instead. After a flip it waits 3 seconds before it flips again.
+- On foot the key does nothing, and it does nothing while you're typing in a text box, such as chat.
+- The key doesn't replace any of the game's own bindings. If the game also uses your flip key, both happen, so pick a free one.
+- The game doesn't tell mods which car you're in, so the mod works it out the same way Dash Speedo does. Only the car you drive is ever moved.
+- Everyone in co-op needs the mod. Each player flips only the car they drive; whether a client's flip shows for others depends on how the game syncs cars.
+
 ### Street Gravity
 
 Changes how hard everything falls. Pick a gravity in **MODS > Street Gravity** and it applies right away, with no restart, also to scenes and areas that load later.
@@ -255,6 +288,29 @@ Neon underglow for cars. A coloured light sits under the car you're driving (or 
 - "Only the car I'm driving" works out your car the same way as Dash Speedo, so the glow can take a moment to come on after you start driving.
 - The light shines through the car's body, so its lower panels and wheels pick up some colour too.
 
+### Street Rain
+
+Make it rain on the streets. Pick the weather in **MODS > Street Rain**, and it starts right away, with no restart.
+
+| Preset | Rain | Haze (at 100%) |
+| --- | --- | --- |
+| Off | None: a dry day | – |
+| Drizzle | Light, slow, short drops | Very light |
+| Rain | Steady rain | Light |
+| Storm | Heavy, fast rain blown a little sideways | Thicker |
+
+The **Density** slider (10 to 100%) sets how many drops fall and how thick the haze and wet look are.
+
+**Settings:** pick the weather, set the density, and turn the **Light haze (fog)** and the **Wet look** (a slightly darker picture) on or off. The mod starts on Rain at 100%, with both on.
+
+**Good to know:**
+- Street Rain only changes your own screen. Other players don't see your rain.
+- There's no rain sound.
+- The rain follows your view everywhere, also through cutscenes, camera changes and new areas. It's kept light so it doesn't cost frame rate.
+- The haze only changes the game's fog settings. The game's own fog comes back exactly when you pick Off, switch the haze off, or turn the mod off. Where the game already has fog, Street Rain only thickens and greys it a little.
+- It works together with Street Grade: Street Grade changes the colours, Street Rain the fog, and neither undoes the other.
+- If the game changes its fog while you play, Off puts back the values from when Street Rain first hazed that scene. Reloading the area or restarting brings the game's current ones back.
+
 ### Dash Speedo
 
 A small speedometer in a corner of your screen while you drive. It hides when you get out.
@@ -291,6 +347,17 @@ A screenshot key. Press **F9** and the game picture is saved as a PNG in `%APPDA
 - Print Screen may not reach the game on every system (Windows or another app can take it first). Pick an F key if it doesn't work.
 - Shots are the size of the game's picture, not your monitor.
 
+### Street Crosshair
+
+Your own crosshair in the centre of the screen, drawn by the mod itself (no image files). Choose **Cross**, **Dot**, **Circle**, **Cross + Dot** or **T-shape**, and a colour: white, green, red, cyan, yellow, magenta, or any colour you pick.
+
+**Settings:** turn it on or off, the style, the colour (with a custom colour picker), the size, thickness, gap and opacity, a dark outline that keeps it visible on bright walls, **Only on foot (hide while driving)** and **Hide when the mouse is free or a menu is open** (both on by default). The card has a live preview of your crosshair, and changes apply right away.
+
+**Good to know:**
+- It only changes your own screen. The game's own HUD is left as it is, and turning the mod off removes the crosshair completely.
+- It always hides when there's no 3D camera (menus, loading screens). With the mouse option on, it also hides while the mouse pointer is showing or the game is paused.
+- It works out whether you're driving from what the game tells it: your character being in a car, or the camera being inside a car. If it can't tell, it stays visible; turn off **Only on foot** if it ever hides on foot.
+
 ### Street Mix
 
 A volume mixer. **MODS > Street Mix** has a slider for every sound channel (audio bus) the game has, from 0 to 150%, on top of the game's own volume settings, plus **Reset all to 100%**.
@@ -320,8 +387,10 @@ Turn on **only one** of the three, because they all replace the same image.
 | Street Sweeper, Street Arsenal, Back Alley, Doorman | **Yes.** The lobby checks this. | Only the host gets the guns on spawn, so only the host's gift settings count. |
 | Street Tune | **Yes.** The lobby checks this. | The preset isn't synced: everyone should pick the same preset and intensity as the host. |
 | Street Nitro | **Yes.** The lobby checks this. | Each player boosts only the car they drive. |
+| Street Hop | **Yes.** The lobby checks this. | Each player hops only the car they drive. |
+| Street Flip | **Yes.** The lobby checks this. | Each player flips only the car they drive. |
 | Street Gravity | **Yes.** The lobby checks this. | The gravity isn't synced: everyone should pick the same gravity as the host. |
-| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Dash Speedo, Street Compass, Street Shots, the graffiti mods | No | They only change your own screen. |
+| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
 | Street Mix | No | It only changes the sound on your own PC. |
 
 ## Troubleshooting
