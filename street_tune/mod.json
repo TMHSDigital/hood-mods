@@ -1,0 +1,12 @@
+{
+	"id": "street_tune",
+	"name": "Street Tune",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Handling presets for every vehicle. Pick one in this mod's settings card: Grip (sticks to the road), Drift (loose rear end, more power), Heavy (a weightier car with stiffer springs), Street Racer (lighter, faster, sharper), or Stock for the game's own handling. An Intensity slider blends from the game's handling to the preset. Changes apply right away, also to cars that show up later, and the game's handling comes back exactly when you pick Stock or turn the mod off. Handling must match in co-op: everyone needs the mod and should pick the same preset as the host.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Vehicles"]
+}
