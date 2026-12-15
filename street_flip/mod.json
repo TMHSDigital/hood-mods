@@ -1,0 +1,12 @@
+{
+	"id": "street_flip",
+	"name": "Street Flip",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Put your car back on its wheels. When the car you drive ends up on its roof or its side (or stuck tilted over) and has nearly stopped, press the flip key (Backspace by default) and it is lifted a little and set upright, still facing the same way, with no speed or spin left. If the car is already upright or still moving fast, the key says so in a short message instead, and after a flip it waits 3 seconds before it flips again. On foot the key does nothing. The settings card turns it on or off, picks the key (Backspace, Insert, Home, End or Delete) and can flip the car by itself once it has been upside down and still for a few seconds (2 to 15, off by default). Changes apply right away. Only the car you drive is touched. Everyone in co-op needs the mod.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Vehicles", "Quality of Life"]
+}
