@@ -1,0 +1,12 @@
+{
+	"id": "street_hop",
+	"name": "Street Hop",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Lowrider-style hydraulics for your car. While you drive, tap the hop key (H by default) and the car bounces off the ground. Hold the key a moment longer for a bigger, charged hop. After each hop the key rests for under a second, and the car can't hop in mid-air. The settings card turns it on or off, picks the hop key, sets the hop strength and turns charged hops on or off. Changes apply right away. Everyone in co-op needs the mod.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Vehicles"]
+}
