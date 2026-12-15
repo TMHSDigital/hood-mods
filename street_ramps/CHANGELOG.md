@@ -1,0 +1,5 @@
+# Street Ramps changelog
+
+## 1.0.0
+
+- First release: press the ramp key (J by default; U, Y or Insert in the settings card) to place a wedge-shaped stunt ramp ahead of you: 3 metres ahead on foot, facing the way the camera looks, or 10 metres ahead of the car you drive, facing the way it points. A raycast puts the ramp on the ground below that spot; with no ground there, a warning says so and nothing is placed. The ramp is built in code: a StaticBody3D with a convex wedge collision shape and a matching mesh with yellow and dark hazard stripes, no asset files. You keep up to 3 ramps (1 to 10 in the card); placing another removes the oldest. The clear key (K by default; L, P or Delete) removes all your ramps. Keys are ignored while you type in a text box. The settings card has on/off, both keys, the ramp size (Small, Medium or Large, used for the next ramp) and the number of ramps to keep; changes apply right away, with no restart. Turning the mod off, or removing it, removes your ramps.
