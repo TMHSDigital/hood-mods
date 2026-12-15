@@ -1,4 +1,4 @@
-"""Draws docs/images/graffiti-preview.png: the Drip and Chrome tags on a brick wall.
+"""Draws docs/images/graffiti-preview.png: the Drip, Chrome and Neon tags on a brick wall.
 
 Usage: python tools/make_preview.py [out.png]
 Needs Pillow. Built from the committed tag images, so rerun it whenever they
@@ -12,9 +12,10 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 TAGS = [ROOT / "drip_graffiti/replace/assets/Community/Graffiti/tuffd.png",
-        ROOT / "chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png"]
+        ROOT / "chrome_graffiti/replace/assets/Community/Graffiti/tuffd.png",
+        ROOT / "neon_graffiti/replace/assets/Community/Graffiti/tuffd.png"]  # left to right
 OUT = ROOT / "docs/images/graffiti-preview.png"
-W, H, TAG = 1200, 560, 520
+W, H, TAG = 1560, 560, 520
 
 
 def brick_wall(w, h, rng):
@@ -43,7 +44,7 @@ def main(out=OUT):
     for i, path in enumerate(TAGS):
         with Image.open(path) as tag:
             tag = tag.convert("RGBA").resize((TAG, TAG), Image.LANCZOS)
-        img.alpha_composite(tag, (60 + i * (W // 2), (H - TAG) // 2))
+        img.alpha_composite(tag, (i * (W // len(TAGS)), (H - TAG) // 2))
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(out, optimize=True)
