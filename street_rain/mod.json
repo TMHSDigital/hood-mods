@@ -1,0 +1,12 @@
+{
+	"id": "street_rain",
+	"name": "Street Rain",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Rain on the streets, on your screen. Pick the weather in this mod's settings card: Drizzle, Rain or Storm, or Off for a dry day. A Density slider sets how many drops fall, an optional light haze adds a soft fog, and an optional wet look darkens the picture a little. The rain follows your view everywhere, also through camera and scene changes, and is light enough not to cost frame rate. No sound. Changes apply right away, with no restart; the game's own fog comes back exactly when you pick Off, switch the haze off or turn the mod off, and it works together with Street Grade. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "World"]
+}
