@@ -6,7 +6,7 @@ How the mods are built, checked, tested and released, plus notes on HOOD's mod f
 
 | Path | What it is |
 | --- | --- |
-| `custom_liveries/`, `custom_graffiti/`, `street_sweeper/`, `street_arsenal/`, `back_alley/`, `doorman/`, `street_tune/`, `street_grade/`, `dash_speedo/`, `street_compass/`, `street_mix/`, `drip_graffiti/`, `chrome_graffiti/`, `neon_graffiti/` | One folder per mod. Each has a `mod.json`, a `CHANGELOG.md`, and its code (`main.gd`) or replacement files (`replace/...`). |
+| `custom_liveries/`, `custom_graffiti/`, `street_sweeper/`, `street_arsenal/`, `back_alley/`, `doorman/`, `street_tune/`, `street_nitro/`, `street_gravity/`, `street_grade/`, `street_glow/`, `dash_speedo/`, `street_compass/`, `street_shots/`, `street_mix/`, `drip_graffiti/`, `chrome_graffiti/`, `neon_graffiti/` | One folder per mod. Each has a `mod.json`, a `CHANGELOG.md`, and its code (`main.gd`) or replacement files (`replace/...`). |
 | `tools/check_mods.py` | Checks every mod against the loader's rules. This is the release gate. |
 | `tools/package.py` | Builds one release zip per mod. |
 | `tools/make_tag.py` | Draws the graffiti tag images. |

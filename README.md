@@ -13,9 +13,13 @@ Fourteen mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made
 | [Back Alley](#back-alley) | Gameplay | A fast-firing machine pistol and a hard-hitting marksman rifle. |
 | [Doorman](#doorman) | Gameplay | A sawed-off double-barrel: two shells that hit very hard up close. |
 | [Street Tune](#street-tune) | Gameplay | Handling presets for every car, from grippy to drifty. |
+| [Street Nitro](#street-nitro) | Gameplay | Hold a key while you drive for a nitro boost from a refilling tank. |
+| [Street Gravity](#street-gravity) | Gameplay | Light, Moon, Heavy or custom gravity for the whole world. |
 | [Street Grade](#street-grade) | Visual | Colour-grading presets for the whole picture, from punchy to noir. |
+| [Street Glow](#street-glow) | Visual | Neon underglow under the car you're driving, or under every car. |
 | [Dash Speedo](#dash-speedo) | Interface | A small speedometer while you drive. |
 | [Street Compass](#street-compass) | Interface | A compass strip that turns with the camera. |
+| [Street Shots](#street-shots) | Interface | A screenshot key that saves PNGs, with the HUD hidden if you like. |
 | [Street Mix](#street-mix) | Audio | A volume slider for each of the game's sound channels, and mute in the background. |
 | [Drip Graffiti](#drip-chrome-and-neon-graffiti) | Visual | A bright, drippy graffiti tag on walls around town. |
 | [Chrome Graffiti](#drip-chrome-and-neon-graffiti) | Visual | The same tag in chrome. |
@@ -42,7 +46,7 @@ Built for HOOD 0.14.38 (mod API 1).
 3. **Copy in the mods you want.** Copy each mod's folder (for example `street_sweeper`) from the download into the mods folder. Copy the whole folder, not just the files inside it.
 4. **Turn them on.** Back in HOOD, open **MODS** and switch the mods on.
 5. **Allow and restart when asked.**
-   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Grade, Dash Speedo, Street Compass, Street Mix) ask for your permission the first time.
+   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Gravity, Street Grade, Street Glow, Dash Speedo, Street Compass, Street Shots, Street Mix) ask for your permission the first time.
    - The graffiti mods change a game image, so the game asks you to restart.
 
 ## The mods
@@ -182,6 +186,35 @@ Handling presets for every vehicle. Pick one in **MODS > Street Tune**. It chang
 - Presets feel stronger on some cars than others. Lower the intensity to soften them.
 - A car whose own script sets power or braking on each wheel directly, or keeps its own top-speed limit, won't feel the full change there.
 
+### Street Nitro
+
+A nitro boost for your car. While you drive, hold the boost key (**Left Shift** by default) for an extra push forward. The push comes from a nitro tank: a full tank lasts about 4 seconds of boosting and refills in about 15 seconds when you let go. A small tank bar shows in the bottom-left corner while you drive and hides when you get out.
+
+**Settings:** turn it on or off, pick the boost key (Left Shift, Left Ctrl, Left Alt, Caps Lock, N or B), set the **Boost strength** (10 to 100%), and choose whether the tank bar shows. Changes apply right away.
+
+**Good to know:**
+- The push only goes the way the car faces, never sideways or up. Heavy and light cars get the same kick.
+- It's capped: the boost fades out from about 160 km/h and stops at about 215 km/h.
+- When the tank runs dry, let go of the key before you can boost again.
+- The key does nothing while you're typing in a text box, such as chat.
+- The key doesn't replace any of the game's own bindings. If the game also uses your boost key, both happen, so pick a free one.
+- The game doesn't tell mods which car you're in, so the mod works it out the same way Dash Speedo does. Very rarely, right after you get out, it can still count you as in the car for a moment.
+- Everyone in co-op needs the mod. Each player boosts only the car they drive; whether a client's boost shows for others depends on how the game syncs cars.
+
+### Street Gravity
+
+Changes how hard everything falls. Pick a gravity in **MODS > Street Gravity** and it applies right away, with no restart, also to scenes and areas that load later.
+
+**Settings:**
+- **Gravity**: Normal (the game's own, the default), Light (0.6x), Moon (0.17x), Heavy (1.6x) or Custom.
+- **Custom**: a slider from 0.10x to 2.00x of the game's gravity. Moving it switches to Custom.
+
+**Good to know:**
+- It scales the gravity of the game's 3D physics worlds, the gravity setting that character scripts usually read, and zones that set their own gravity. Bodies, cars and dropped items all feel it.
+- The game's gravity comes back exactly when you pick Normal or turn the mod off.
+- A character script that saved the gravity when it loaded, or uses a fixed number, won't follow the setting until it loads again (for example after a scene change), or won't follow it at all. Objects that are asleep keep resting until something wakes them.
+- Everyone in co-op needs the mod, and the setting isn't synced, so pick the same gravity as the host.
+
 ### Street Grade
 
 Give the whole game a new look. Pick a preset in **MODS > Street Grade**, and the picture changes right away, with no restart.
@@ -204,6 +237,24 @@ The **Intensity** slider (0 to 100%) blends from the game's look to the preset, 
 - If the game already uses its own colour correction somewhere, that wins over the warm or cool tint there. Brightness, contrast and saturation still change.
 - If the game changes these same environment settings while you play (for example a day-night effect), Off puts back the values from when Street Grade first graded that scene. Reloading the area or restarting brings the game's current ones back.
 
+### Street Glow
+
+Neon underglow for cars. A coloured light sits under the car you're driving (or under every car) and lights up the road around it. It's sized from each car, so a small hatchback and a long van both get a glow that fits. Changes apply right away, also to cars that show up later.
+
+**Settings:**
+- **Underglow on**: switch the glow on or off.
+- **Cars**: *Only the car I'm driving* or *Every car*.
+- **Colour**: Cyan, Magenta, Lime, Amber, Red, or Custom with a colour picker.
+- **Brightness**: 10 to 100%.
+- **Slow pulse**: the glow slowly brightens and dims.
+
+**Good to know:**
+- It only changes your own screen. Other players don't see your glow.
+- The mod only adds its own lights. It never changes the game's cars or materials, and every light is removed when you switch the glow or the mod off.
+- To keep it light on your PC, at most 12 cars glow at once (the ones nearest the camera). The lights cast no shadows and fade out in the distance.
+- "Only the car I'm driving" works out your car the same way as Dash Speedo, so the glow can take a moment to come on after you start driving.
+- The light shines through the car's body, so its lower panels and wheels pick up some colour too.
+
 ### Dash Speedo
 
 A small speedometer in a corner of your screen while you drive. It hides when you get out.
@@ -225,6 +276,20 @@ A compass strip at the top or bottom centre of your screen. N, NE, E, SE, S, SW,
 - It only changes your own screen, and it updates 20 times a second.
 - The game has no real north, so the compass uses a fixed direction of its own as north. It's the same for every player who has the mod, so you can use it to give directions, but it won't match any map in the game.
 - It follows the camera, not your character, and hides when there's no 3D camera.
+
+### Street Shots
+
+A screenshot key. Press **F9** and the game picture is saved as a PNG in `%APPDATA%\Godot\app_userdata\HOOD\street_shots\screenshots`, named with the date and time (for example `shot_2026-12-15_14-03-22.png`). A second shot in the same second gets `_2`, `_3` and so on, so an older shot is never overwritten.
+
+**Settings:** the screenshot key (F6 to F11 or Print Screen), **Hide the HUD in screenshots** (on by default), the image size (100% or 50%), a message after each shot, and **Open screenshots folder**.
+
+**Good to know:**
+- It only works on your own PC.
+- With the HUD hidden, the game's on-screen UI disappears for about two frames while the picture is taken, then comes back exactly as it was, also if you turn the mod off mid-shot. Background layers and in-world screens stay in the picture; pop-up windows aren't hidden.
+- The key doesn't replace any of the game's own bindings. If the game also uses the key you pick, both happen, so choose a free one.
+- Holding the key takes one shot; there's a short pause before the next one.
+- Print Screen may not reach the game on every system (Windows or another app can take it first). Pick an F key if it doesn't work.
+- Shots are the size of the game's picture, not your monitor.
 
 ### Street Mix
 
@@ -254,7 +319,9 @@ Turn on **only one** of the three, because they all replace the same image.
 | --- | --- | --- |
 | Street Sweeper, Street Arsenal, Back Alley, Doorman | **Yes.** The lobby checks this. | Only the host gets the guns on spawn, so only the host's gift settings count. |
 | Street Tune | **Yes.** The lobby checks this. | The preset isn't synced: everyone should pick the same preset and intensity as the host. |
-| Custom Liveries, Custom Graffiti, Street Grade, Dash Speedo, Street Compass, the graffiti mods | No | They only change your own screen. |
+| Street Nitro | **Yes.** The lobby checks this. | Each player boosts only the car they drive. |
+| Street Gravity | **Yes.** The lobby checks this. | The gravity isn't synced: everyone should pick the same gravity as the host. |
+| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Dash Speedo, Street Compass, Street Shots, the graffiti mods | No | They only change your own screen. |
 | Street Mix | No | It only changes the sound on your own PC. |
 
 ## Troubleshooting
