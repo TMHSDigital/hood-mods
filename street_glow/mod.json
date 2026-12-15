@@ -1,0 +1,12 @@
+{
+	"id": "street_glow",
+	"name": "Street Glow",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Neon underglow under cars: a coloured light under the car you're driving, or under every car. The settings card turns it on or off, picks which cars glow, the colour (Cyan, Magenta, Lime, Amber, Red, or any custom colour), the brightness, and an optional slow pulse. Changes apply right away, also to cars that show up later. The game's own cars and materials are never changed, and every light is taken away when you switch the glow or the mod off. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Vehicles", "Visuals"]
+}
