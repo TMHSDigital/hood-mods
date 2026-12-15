@@ -1,0 +1,12 @@
+{
+	"id": "street_fov",
+	"name": "Street FOV",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Pick your own field of view: one for on foot and one for driving, each from 50 to 110 degrees. An optional speed kick widens the view a little as your car goes faster, easing in and out smoothly. Turning it off puts the game's own field of view back exactly. The settings card turns it on or off, has a slider for each view, turns the speed kick on or off and sets its strength, and has a Reset button. Changes apply right away. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "Quality of Life"]
+}
