@@ -1,0 +1,12 @@
+{
+	"id": "street_compass",
+	"name": "Street Compass",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "A compass strip at the top or bottom of the screen. N, NE, E, SE, S, SW, W and NW scroll past as you turn the camera, with your heading in degrees underneath. It hides when there is no 3D camera. The settings card turns it on or off, picks the top or bottom of the screen, and shows or hides the degrees. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["UI", "Quality of Life"]
+}
