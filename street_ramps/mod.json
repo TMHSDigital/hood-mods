@@ -1,0 +1,12 @@
+{
+	"id": "street_ramps",
+	"name": "Street Ramps",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Drop stunt ramps anywhere. Press the ramp key (J by default) and a striped wedge ramp appears a few metres ahead of you, facing the way you look, or the way you drive when you're in a car, and sits on the ground below. You keep up to three ramps by default: placing another removes the oldest. Press the clear key (K by default) to remove all your ramps. The settings card turns it on or off, picks both keys, sets the ramp size (Small, Medium or Large) and how many ramps you keep (1 to 10). Changes apply right away, and turning the mod off removes your ramps. Ramps are placed on your game only, so other players don't see them. Everyone in co-op needs the mod.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["World", "Vehicles"]
+}
