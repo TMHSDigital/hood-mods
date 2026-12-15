@@ -1,0 +1,12 @@
+{
+	"id": "street_trails",
+	"name": "Street Trails",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Glowing light trails behind cars, like tail lights in a long-exposure photo. While a car drives faster than walking pace, two bright ribbons stream out from its rear corners and slowly fade away. The settings card turns the trails on or off, picks which cars get them (only the car you're driving, or every car), the colour (Red, Cyan, Magenta, Lime, Gold, or a shifting Rainbow), how long the trails last and how wide they are. Changes apply right away, also to cars that show up later. The game's own cars and materials are never changed, the number of trail points is capped so it stays light on frame rate, and every trail is taken away when you switch the trails or the mod off. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "Vehicles"]
+}
