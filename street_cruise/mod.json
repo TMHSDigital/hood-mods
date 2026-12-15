@@ -1,0 +1,12 @@
+{
+	"id": "street_cruise",
+	"name": "Street Cruise",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Cruise control for your car. While you drive, press the cruise key (C by default) and the car holds the speed you are going, up hills and down them, until you brake, press the key again or get out. A small message tells you when cruise control is set and when it turns off. It only sets above about 10 km/h and never holds more than about 215 km/h. The settings card turns it on or off, picks the cruise key and sets an optional top speed for cruise control. Changes apply right away. Everyone in co-op needs the mod.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Vehicles"]
+}
