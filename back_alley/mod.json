@@ -1,0 +1,13 @@
+{
+	"id": "back_alley",
+	"name": "Back Alley",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Adds two street-built guns: the Buzzcut (a machine pistol from the game's pistol: a big mag and a very fast trigger, but less damage per shot) and the Long Haul (a marksman rifle from the game's rifle: more than double the damage per shot, half the mag and a slow trigger). As host or in single player you get each one you don't already own when you spawn in. Co-op clients don't get them automatically. The settings card turns each gift on or off.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"requires_features": ["items", "weapons", "ui"],
+	"tags": ["Weapons"]
+}
