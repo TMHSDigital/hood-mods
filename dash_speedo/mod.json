@@ -1,0 +1,12 @@
+{
+	"id": "dash_speedo",
+	"name": "Dash Speedo",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "A small speedometer in a corner of the screen while you drive. It hides when you're on foot. The settings card turns it on or off, switches between km/h and mph, and picks the screen corner. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["UI", "Vehicles"]
+}
