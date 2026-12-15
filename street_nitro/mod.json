@@ -1,0 +1,12 @@
+{
+	"id": "street_nitro",
+	"name": "Street Nitro",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "A nitro boost for your car. While you drive, hold the boost key (Left Shift by default) for an extra push forward. The push comes from a nitro tank that drains in a few seconds of boosting and slowly refills when you let go. A small tank bar shows in the bottom-left corner while you drive. The settings card turns it on or off, picks the boost key, sets the boost strength and hides the bar. Changes apply right away. The boost is capped: it fades out above about 160 km/h and never pushes past about 215 km/h. Everyone in co-op needs the mod.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Vehicles"]
+}
