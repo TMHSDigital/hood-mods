@@ -1,0 +1,25 @@
+#!/bin/sh
+# Shared by post-commit, post-merge and post-checkout: runs
+# tools/sync_game_mods.py --from-hook, which syncs HOOD's mods folder only from
+# the checkout named in git config hoodmods.syncCheckout, on main, and never
+# from a linked worktree. Quiet: output goes to .git/hood-mods-sync.log, and a
+# problem prints one line. Never fails the git command.
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+script="$top/tools/sync_game_mods.py"
+[ -f "$script" ] || exit 0
+[ -n "$(git config --get hoodmods.syncCheckout)" ] || exit 0
+common=$(git rev-parse --git-common-dir) || exit 0
+# A linked worktree has its own git dir; leave the main checkout's log alone.
+[ "$(cd "$(git rev-parse --git-dir)" && pwd -P)" = "$(cd "$common" && pwd -P)" ] || exit 0
+log="$common/hood-mods-sync.log"
+py=
+for candidate in python python3 py; do
+	if "$candidate" -c "" >/dev/null 2>&1; then py=$candidate; break; fi
+done
+if [ -z "$py" ]; then
+	echo "hood-mods: no Python found; the game's mods folder was not synced" >&2
+	exit 0
+fi
+"$py" -B "$script" --from-hook >"$log" 2>&1 ||
+	echo "hood-mods: syncing the game's mods folder had problems; see $log" >&2
+exit 0

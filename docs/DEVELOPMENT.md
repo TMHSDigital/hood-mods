@@ -9,6 +9,8 @@ How the mods are built, checked, tested and released, plus notes on HOOD's mod f
 | `custom_liveries/`, `custom_graffiti/`, `street_sweeper/`, `street_arsenal/`, `back_alley/`, `doorman/`, `street_tune/`, `street_nitro/`, `street_hop/`, `street_flip/`, `street_cruise/`, `street_ramps/`, `street_gravity/`, `street_grade/`, `street_glow/`, `street_rain/`, `street_trails/`, `street_fov/`, `dash_speedo/`, `street_compass/`, `street_shots/`, `street_crosshair/`, `street_mix/`, `drip_graffiti/`, `chrome_graffiti/`, `neon_graffiti/` | One folder per mod. Each has a `mod.json`, a `CHANGELOG.md`, and its code (`main.gd`) or replacement files (`replace/...`). |
 | `tools/check_mods.py` | Checks every mod against the loader's rules. This is the release gate. |
 | `tools/package.py` | Builds one release zip per mod. |
+| `tools/sync_game_mods.py` | Copies the committed mods into the game's mods folder and keeps them current. |
+| `.githooks/` | Git hooks that run `sync_game_mods.py` after each commit, merge and checkout. |
 | `tools/make_tag.py` | Draws the graffiti tag images. |
 | `tools/graffiti_styles.json` | Which `make_tag.py` style each graffiti mod uses. |
 | `tools/make_preview.py` | Draws the README's graffiti preview from the tag images. Rerun it after changing a tag; a test checks it's current. |
@@ -40,6 +42,31 @@ python -m unittest discover -s tests -p test_liveries.py    # one file
 The mod scripts are tested by running them in headless Godot against a fake `hood` API (`tests/godot/*_runner.gd`). Each runner reports every case as its own subtest and takes about 30 seconds.
 
 CI (`.github/workflows/ci.yml`) runs `check_mods.py` and the whole suite on every push and pull request, on Linux with a checksum-verified Godot. CI has no Impact font, so the graffiti rebuild checks are skipped there; run them locally before changing a tag.
+
+## Play in the game while you work
+
+`tools/sync_game_mods.py` installs every mod in the current commit into HOOD's mods folder, so a new or changed mod is in the game as soon as you commit it:
+
+```
+python tools/sync_game_mods.py --dry-run    # show what would change
+python tools/sync_game_mods.py              # do it
+```
+
+- **What it installs.** Every folder with a `mod.json`, under the mod's id, holding the mod's committed files: the same files `package.py` zips. Uncommitted edits and untracked files are left out; it says which mods have them.
+- **Copies, not links.** HOOD's loader never follows links or junctions. It skips a mod folder that is one, and refuses a mod that holds one. A copy is the only kind of install it loads.
+- **What it touches.** Only folders it installed. It records them, with a hash of every file, in `.git/hood-mods-sync.json`. It updates a recorded folder when the mod changes and deletes it when the mod leaves the repo. If you changed anything in an installed folder by hand, it leaves that folder alone and says so; delete the folder to have it reinstalled. A folder it didn't install is never changed: if it already matches the commit exactly, it's taken over, otherwise it's left alone. Links and junctions are never followed or removed.
+- **Where.** `%APPDATA%\Godot\app_userdata\HOOD\mods`, or the folder in the `HOOD_MODS_DIR` environment variable, or `--mods-dir <folder>`.
+
+**Sync on every commit.** The hooks in `.githooks/` (`post-commit`, `post-merge`, `post-checkout`) run the sync quietly: its output goes to `.git/hood-mods-sync.log`, and only a problem prints a line. Turn them on once per clone, from the checkout you play from:
+
+```
+git config core.hooksPath .githooks
+git config hoodmods.syncCheckout "$(git rev-parse --show-toplevel)"
+```
+
+The hooks sync only from the checkout named in `hoodmods.syncCheckout`, only while it is on `main`, and never from a linked worktree (`git worktree add`), so work on other branches and in worktrees never reaches the game. To turn them off: `git config --unset core.hooksPath`.
+
+If the game is running during a sync, restart it to pick up the changes. A new mod still has to be turned on in **MODS**, like any other.
 
 ## Versions and changelogs
 

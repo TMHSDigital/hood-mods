@@ -1,0 +1,5 @@
+#!/bin/sh
+# Copies the checked-out mods into HOOD's mods folder (see .githooks/sync-game-mods).
+# $3 is 1 for a branch checkout and 0 for a file checkout; only the first syncs.
+[ "$3" = "1" ] || exit 0
+exec "$(dirname "$0")/sync-game-mods"

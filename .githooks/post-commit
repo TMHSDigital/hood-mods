@@ -1,0 +1,3 @@
+#!/bin/sh
+# Copies the committed mods into HOOD's mods folder (see .githooks/sync-game-mods).
+exec "$(dirname "$0")/sync-game-mods"
