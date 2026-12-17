@@ -1,0 +1,13 @@
+{
+	"id": "title_storm",
+	"name": "Title Storm",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "A thunderstorm on the title screen. The moment the monitor on the desk powers on, lightning strikes outside: the office flashes white, shadows jump across the walls and thunder rolls a moment later. Rain hisses against the building, and a neon sign outside washes the room in colour, buzzing off now and then. The room's own lights are turned down so the storm carries the scene. Every light and sound is made in code. The settings card turns the flashes, the rain sound and the darker room on or off, sets the thunder and rain volume, picks the neon colour (Magenta, Cyan, Amber or Off) and has a Strike now button. Only your title screen changes; the game's own lights come back exactly as soon as you start playing or turn the mod off.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"requires_features": ["ui"],
+	"tags": ["Visuals", "Audio"]
+}

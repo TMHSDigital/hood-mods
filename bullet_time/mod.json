@@ -1,0 +1,13 @@
+{
+	"id": "bullet_time",
+	"name": "Bullet Time",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Slow the world down. Hold Caps Lock and everything eases into slow motion: cars, people, bullets and physics, with the game's sound dropping deep in pitch, the colour draining from the screen, a ripple rolling out and a slow heartbeat. A meter under the HUD gives 6 seconds of slow motion from full and refills by itself. The settings card picks the key (Caps Lock, B, V or a mouse side button), hold or toggle, the slowed speed (10 to 60%), and turns the slowed sound and the screen effect on or off. Single player only: with other players in the session it doesn't start, and it ends at once if someone joins. Normal speed comes back exactly when it ends, when the game pauses and when you turn the mod off.",
+	"entry": "main.gd",
+	"kind": "gameplay",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"requires_features": ["ui"],
+	"tags": ["Visuals", "Audio"]
+}

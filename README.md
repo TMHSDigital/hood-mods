@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml)
 
-Twenty-six mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics, flipping back over and cruise control, stunt ramps, colour grading, rain, light trails, handling presets, a field-of-view setting, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
+Twenty-nine mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add a thunderstorm on the title screen, a cinematic drone shot when you spawn, slow motion, new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics, flipping back over and cruise control, stunt ramps, colour grading, rain, light trails, handling presets, a field-of-view setting, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
 
 | Mod | Type | What it adds |
 | --- | --- | --- |
@@ -19,11 +19,14 @@ Twenty-six mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), ma
 | [Street Cruise](#street-cruise) | Gameplay | Cruise control: press a key while you drive and the car holds its speed. |
 | [Street Ramps](#street-ramps) | Gameplay | Press a key to drop a striped stunt ramp ahead of you. |
 | [Street Gravity](#street-gravity) | Gameplay | Light, Moon, Heavy or custom gravity for the whole world. |
+| [Bullet Time](#bullet-time) | Gameplay | Hold a key to slow the whole world down, sound and all, in single player. |
 | [Street Grade](#street-grade) | Visual | Colour-grading presets for the whole picture, from punchy to noir. |
 | [Street Glow](#street-glow) | Visual | Neon underglow under the car you're driving, or under every car. |
 | [Street Rain](#street-rain) | Visual | Client-side rain from drizzle to storm, with an optional light haze. |
 | [Street Trails](#street-trails) | Visual | Glowing light trails behind cars, like tail lights in a long-exposure photo. |
 | [Street FOV](#street-fov) | Visual | Your own field of view on foot and in a car, with an optional speed kick. |
+| [Title Storm](#title-storm) | Visual | A thunderstorm on the title screen: lightning, thunder, rain and a neon sign. |
+| [Grand Entrance](#grand-entrance) | Visual | A cinematic drone shot that sweeps down from the sky into your eyes when you join a game. |
 | [Dash Speedo](#dash-speedo) | Interface | A small speedometer while you drive. |
 | [Street Compass](#street-compass) | Interface | A compass strip that turns with the camera. |
 | [Street Shots](#street-shots) | Interface | A screenshot key that saves PNGs, with the HUD hidden if you like. |
@@ -54,7 +57,7 @@ Built for HOOD 0.14.38 (mod API 1).
 3. **Copy in the mods you want.** Copy each mod's folder (for example `street_sweeper`) from the download into the mods folder. Copy the whole folder, not just the files inside it.
 4. **Turn them on.** Back in HOOD, open **MODS** and switch the mods on.
 5. **Allow and restart when asked.**
-   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Cruise, Street Ramps, Street Gravity, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix) ask for your permission the first time.
+   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Cruise, Street Ramps, Street Gravity, Bullet Time, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix) ask for your permission the first time.
    - The graffiti mods change a game image, so the game asks you to restart.
 
 ## The mods
@@ -281,6 +284,20 @@ Changes how hard everything falls. Pick a gravity in **MODS > Street Gravity** a
 - A character script that saved the gravity when it loaded, or uses a fixed number, won't follow the setting until it loads again (for example after a scene change), or won't follow it at all. Objects that are asleep keep resting until something wakes them.
 - Everyone in co-op needs the mod, and the setting isn't synced, so pick the same gravity as the host.
 
+### Bullet Time
+
+Slow the world down. Hold **Caps Lock** and everything eases into slow motion: cars, people, bullets and physics. The game's sound drops deep in pitch, the colour drains from the screen, a ripple rolls out from the middle, and a slow heartbeat thumps. Let go and the world speeds back up.
+
+A thin meter at the bottom of the screen shows how much is left: **6 seconds** of slow motion from full. It refills by itself over 12 seconds once you stop, and bullet time ends on its own when the meter runs out.
+
+**Settings:** pick the **key** (Caps Lock, B, V or a mouse side button), **Hold the key** or **Press to start and stop**, the **slowed speed** (10 to 60% of normal; 25% to start with), and turn **Slow the sound too** and the **Screen effect** on or off.
+
+**Good to know:**
+- Single player only. Time can't be slowed for just one player, so with other players in the session the key only shows a note, and if someone joins while it's on, it ends at once.
+- It's a gameplay mod, so in co-op the lobby asks everyone to have it. Turn it off before you host or join if your friends don't have it.
+- It only starts while you're playing, not in a menu or on the phone, and it ends as soon as the game pauses.
+- Normal speed and sound come back exactly when it ends and when you turn the mod off. All its sounds are made by the mod; none come from the game.
+
 ### Street Grade
 
 Give the whole game a new look. Pick a preset in **MODS > Street Grade**, and the picture changes right away, with no restart.
@@ -374,6 +391,30 @@ Your own field of view: one for on foot and one for driving, each from 50 to 110
 - Turning the mod off puts the game's own field of view back exactly. If the game changes its field of view while you play, the mod takes that as the game's new value.
 - The game doesn't tell mods which car you're in, so the mod works it out the same way Dash Speedo does.
 
+### Title Storm
+
+A thunderstorm on the title screen, the first thing you see when HOOD starts. As the monitor on the desk powers on, lightning strikes outside: the office flashes white, shadows jump across the walls, and thunder rolls a moment later. Rain hisses against the building, and a neon sign outside washes the room in colour, buzzing off now and then. The room's own lights are turned down so the storm carries the scene. More strikes follow every 7 to 16 seconds.
+
+**Settings:** turn the **Lightning flashes**, the **Rain sound** and the **Darker room** on or off, set the **Thunder and rain volume**, pick the **Neon sign** colour (Magenta, Cyan, Amber or Off), and press **Strike now** to see a strike. The MODS window opens over the title screen, so every change shows right away behind it.
+
+**Good to know:**
+- Only the title screen changes, and only on your PC. Nothing changes in the game itself.
+- The game's own lights come back exactly as soon as you start playing or turn the mod off.
+- The thunder and rain are made by the mod; no sound files are used. They play on the game's sound-effects volume.
+
+### Grand Entrance
+
+Arrive like the opening of a film. When you join a game, the view starts high above the city, sweeps down on a curve while black letterbox bars slide in, shows a title card with the in-game time ("23:42 / NIGHT"), and lands right in your eyes with a deep boom, exactly where your own camera is looking. Move the mouse during the shot and it lands where you look.
+
+Press any key, click or pad button to skip straight to the landing.
+
+**Settings:** the **Shot length** (5, 8 or 12 seconds), when to **Play it** (each time you join a game, every time you spawn, also after dying, or only once after starting HOOD), and turn the **Title card** and the **Sound** on or off.
+
+**Good to know:**
+- The game's own camera is never moved: the shot uses a camera of the mod's own and hands back to the game's at the end. The HUD is hidden during the shot and comes back after.
+- If the game switches cameras itself during the shot (you get in a car, a cutscene starts), the shot ends at once.
+- Only your own screen changes.
+
 ### Dash Speedo
 
 A small speedometer in a corner of your screen while you drive. It hides when you get out.
@@ -455,7 +496,8 @@ Turn on **only one** of the three, because they all replace the same image.
 | Street Cruise | **Yes.** The lobby checks this. | Each player cruises only the car they drive. |
 | Street Ramps | **Yes.** The lobby checks this. | Each player's ramps are only in their own game: other players don't see them. |
 | Street Gravity | **Yes.** The lobby checks this. | The gravity isn't synced: everyone should pick the same gravity as the host. |
-| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
+| Bullet Time | **Yes.** The lobby checks this. | It doesn't work in co-op: it only slows time in single player. Turn it off before co-op if others don't have it. |
+| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
 | Street Mix | No | It only changes the sound on your own PC. |
 
 ## Troubleshooting

@@ -1,0 +1,13 @@
+{
+	"id": "grand_entrance",
+	"name": "Grand Entrance",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Arrive like a film. When you join a game, the view starts high above the city, sweeps down on a curve with black letterbox bars, a title card with the in-game time and a rising whoosh, and lands right in your eyes with a deep boom, exactly where your own camera is looking. Any key, click or pad button skips it. The settings card sets the length (5, 8 or 12 seconds), when it plays (each time you join a game, on every spawn, or only once after starting HOOD), and turns the title card and the sound on or off. The game's own camera is never moved; if the game switches cameras itself (a car, a cutscene), the shot ends at once. Only your own screen changes.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"requires_features": ["ui"],
+	"tags": ["Visuals", "UI"]
+}
