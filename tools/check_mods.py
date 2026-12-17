@@ -67,6 +67,8 @@ def check_manifest(mod_dir):
         for tag in tags:
             if tag not in TAGS:
                 fail(f"{name}: tag {tag!r} is not an allowed Workshop tag")
+    if "workshop_id" in m and (type(m["workshop_id"]) is not int or m["workshop_id"] <= 0):
+        fail(f"{name}: workshop_id must be a whole number above 0")
     entry = m.get("entry")
     if entry is not None:
         if not isinstance(entry, str):

@@ -46,7 +46,7 @@ class RepoCase(unittest.TestCase):
     def add_mod(self, folder, manifest=None, files=None, commit=True):
         d = self.root / folder
         d.mkdir(parents=True, exist_ok=True)
-        m = {"id": folder, "version": "1.0.0"} if manifest is None else manifest
+        m = {"id": folder, "version": "1.0.0", "mod_api": 1} if manifest is None else manifest
         (d / "mod.json").write_text(json.dumps(m), encoding="utf-8")
         for rel, text in (files or {}).items():
             p = d / rel
@@ -191,6 +191,109 @@ class SyncTest(RepoCase):
         self.commit()
         self.run_sync()
         self.assertFalse((self.mods / "alpha").exists())
+
+    # What the game writes when it publishes a mod to the Steam Workshop
+
+    def publish(self, mod_id, workshop_id=3857512841, tags=("UI", "Visuals")):
+        """Rewrites the installed mod.json the way HOOD does when publishing."""
+        path = self.mods / mod_id / "mod.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        m.update(mod_api=1.0, workshop_id=workshop_id, tags=list(tags))
+        path.write_text(json.dumps(m, indent="\t", sort_keys=True), encoding="utf-8")
+        return path.read_bytes()
+
+    def set_manifest(self, folder, **fields):
+        path = self.root / folder / "mod.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        m.update(fields)
+        path.write_text(json.dumps(m), encoding="utf-8")
+        self.commit(folder)
+
+    def installed_manifest(self, mod_id):
+        return json.loads((self.mods / mod_id / "mod.json").read_text(encoding="utf-8"))
+
+    def test_a_published_copy_still_matches(self):
+        self.run_sync()
+        published = self.publish("alpha")
+        problems, out = self.run_sync()
+        self.assertEqual(problems, 0, out)
+        self.assertIn("2 already up to date, 0 changed", out)
+        self.assertIn("alpha: the installed mod.json has workshop_id 3857512841, kept; "
+                      "add it to the repo", out)
+        self.assertEqual((self.mods / "alpha" / "mod.json").read_bytes(), published)
+
+    def test_an_update_keeps_the_workshop_id_and_tags_the_game_wrote(self):
+        self.run_sync()
+        self.publish("alpha")
+        (self.root / "alpha" / "main.gd").write_text("extends Node\n# v2\n")
+        self.set_manifest("alpha", version="1.0.1")
+        problems, out = self.run_sync()
+        self.assertEqual(problems, 0, out)
+        self.assertIn("update alpha", out)
+        self.assertEqual((self.mods / "alpha" / "main.gd").read_text(), "extends Node\n# v2\n")
+        m = self.installed_manifest("alpha")
+        self.assertEqual((m["version"], m["workshop_id"], m["tags"]),
+                         ("1.0.1", 3857512841, ["UI", "Visuals"]))
+        # Later runs see it as current.
+        problems, out = self.run_sync()
+        self.assertEqual(problems, 0, out)
+        self.assertIn("0 changed", out)
+
+    def test_a_copy_matches_again_once_the_repo_has_the_workshop_id(self):
+        self.run_sync()
+        self.publish("alpha", workshop_id=3857512702.0)
+        self.set_manifest("alpha", version="1.0.1", workshop_id=3857512702, tags=["UI", "Visuals"])
+        problems, out = self.run_sync()
+        self.assertEqual(problems, 0, out)
+        self.assertIn("update alpha", out)
+        self.assertNotIn("note: alpha", out)
+        self.assertEqual((self.mods / "alpha" / "mod.json").read_bytes(),
+                         (self.root / "alpha" / "mod.json").read_bytes())
+
+    def test_the_repo_never_overwrites_an_installed_workshop_id(self):
+        self.run_sync()
+        self.publish("alpha", workshop_id=111)
+        self.set_manifest("alpha", version="1.0.1", workshop_id=222)
+        problems, out = self.run_sync()
+        self.assertEqual(problems, 0, out)
+        self.assertIn("workshop_id 111, kept; the repo has 222", out)
+        m = self.installed_manifest("alpha")
+        self.assertEqual((m["version"], m["workshop_id"]), ("1.0.1", 111))
+
+    def test_tags_changed_in_the_repo_still_land(self):
+        self.run_sync()
+        self.set_manifest("alpha", tags=["UI"])
+        self.run_sync()
+        self.publish("alpha", tags=["UI"])
+        self.set_manifest("alpha", version="1.0.1", tags=["Audio"])
+        problems, out = self.run_sync()
+        self.assertEqual(problems, 0, out)
+        m = self.installed_manifest("alpha")
+        self.assertEqual((m["tags"], m["workshop_id"]), (["Audio"], 3857512841))
+
+    def test_other_manifest_edits_still_count_as_hand_edits(self):
+        self.run_sync()
+        self.publish("alpha")
+        path = self.mods / "alpha" / "mod.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        m["name"] = "My Alpha"
+        path.write_text(json.dumps(m), encoding="utf-8")
+        self.set_manifest("alpha", version="1.0.1")
+        problems, out = self.run_sync()
+        self.assertEqual(problems, 1)
+        self.assertIn("changed by hand", out)
+        self.assertEqual(self.installed_manifest("alpha")["name"], "My Alpha")
+
+    def test_never_removes_a_published_mod(self):
+        self.run_sync()
+        self.publish("beta")
+        shutil.rmtree(self.root / "beta")
+        self.commit()
+        problems, out = self.run_sync()
+        self.assertEqual(problems, 0, out)
+        self.assertIn("keep beta", out)
+        self.assertIn("workshop_id", out)
+        self.assertTrue((self.mods / "beta" / "mod.json").exists())
 
     def test_never_follows_or_replaces_a_link(self):
         real = self.base / "elsewhere"

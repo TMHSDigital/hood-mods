@@ -1,12 +1,13 @@
 {
 	"id": "street_mix",
 	"name": "Street Mix",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"author": "TMHSDigital",
 	"description": "A volume mixer for the game's sound. The settings card has a slider for every audio bus the game has (0 to 150%), on top of the game's own volume settings, plus an option to mute the game while its window is in the background. Changes apply right away, and the game's own volumes come back exactly at 100% or when you turn the mod off. Only the sound on this PC changes.",
 	"entry": "main.gd",
 	"kind": "client",
 	"mod_api": 1,
 	"game_version": "0.14.38",
-	"tags": ["Audio", "Quality of Life"]
+	"tags": ["Audio", "Quality of Life"],
+	"workshop_id": 3857512202
 }

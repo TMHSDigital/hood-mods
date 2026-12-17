@@ -130,6 +130,12 @@ class ManifestRulesTest(CheckModsCase):
                 errs = self.errors_for(tags=bad)
                 self.assertEqual(errs, ["cool_mod: tags must be a list of text"])
 
+    def test_workshop_id_must_be_a_whole_number_above_0(self):
+        self.assertAccepted(workshop_id=3857512841)
+        for bad in (3857512841.0, "3857512841", 0, -5, True, None):
+            with self.subTest(workshop_id=bad):
+                self.assertRejected("workshop_id must be a whole number above 0", workshop_id=bad)
+
     def test_missing_entry_file_is_rejected(self):
         self.assertRejected("does not exist in the mod folder", entry="nope.gd")
 

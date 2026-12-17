@@ -55,6 +55,7 @@ python tools/sync_game_mods.py              # do it
 - **What it installs.** Every folder with a `mod.json`, under the mod's id, holding the mod's committed files: the same files `package.py` zips. Uncommitted edits and untracked files are left out; it says which mods have them.
 - **Copies, not links.** HOOD's loader never follows links or junctions. It skips a mod folder that is one, and refuses a mod that holds one. A copy is the only kind of install it loads.
 - **What it touches.** Only folders it installed. It records them, with a hash of every file, in `.git/hood-mods-sync.json`. It updates a recorded folder when the mod changes and deletes it when the mod leaves the repo. If you changed anything in an installed folder by hand, it leaves that folder alone and says so; delete the folder to have it reinstalled. A folder it didn't install is never changed: if it already matches the commit exactly, it's taken over, otherwise it's left alone. Links and junctions are never followed or removed.
+- **Publishing to the Steam Workshop.** When you publish a mod from the game, HOOD rewrites the installed `mod.json`: it adds the item's `workshop_id`, may change the tags, and reformats the file. The sync doesn't count that as a hand edit. When it updates the mod, it keeps the installed `workshop_id` (it never overwrites or drops one) and the tags the game set, unless the repo changed the tags too. It won't delete a mod that has left the repo while its installed `mod.json` holds a `workshop_id`. If the installed `workshop_id` is missing from the repo's `mod.json`, or differs from it, the sync says so: copy it into the repo's `mod.json` (with a version bump) so a fresh install keeps it.
 - **Where.** `%APPDATA%\Godot\app_userdata\HOOD\mods`, or the folder in the `HOOD_MODS_DIR` environment variable, or `--mods-dir <folder>`.
 
 **Sync on every commit.** The hooks in `.githooks/` (`post-commit`, `post-merge`, `post-checkout`) run the sync quietly: its output goes to `.git/hood-mods-sync.log`, and only a problem prints a line. Turn them on once per clone, from the checkout you play from:
@@ -131,7 +132,8 @@ A mod can be a folder with a `mod.json` (up to two folders deep inside a downloa
 | `mod_api` | Integer. The current API is `1`. A mod made for a newer API is refused. |
 | `game_version` | Optional text. |
 | `tags` | Workshop tags: UI, Items, Weapons, Vehicles, Characters, Clothing, World, Audio, Visuals, Quality of Life, Translations. |
-| `dependencies`, `requires_features`, `priority`, `permissions`, `patches`, `workshop_id` | Optional. |
+| `workshop_id` | Optional. The mod's Steam Workshop item, a whole number. The game adds it when you publish; keep it in the repo so publishing again updates that item instead of making a new one. |
+| `dependencies`, `requires_features`, `priority`, `permissions`, `patches` | Optional. |
 
 **Replacing game files.** A file under `replace/<game path>` is used instead of the game's file at that path. For example, `replace/assets/Community/Graffiti/tuffd.png` replaces `res://assets/Community/Graffiti/tuffd.png`. Plain `.png`, `.ogg` and so on are imported automatically. Replacing a `.gd`, `.tscn`, `.tres` or `.res` makes the mod gameplay. Replacements apply after a restart.
 
