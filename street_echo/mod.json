@@ -1,0 +1,12 @@
+{
+	"id": "street_echo",
+	"name": "Street Echo",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "The city's sound bounces off its walls. Four times a second the mod feels out the space around you with 13 invisible rays (around, up and out, and straight up), and shapes a reverb and an echo on the game's sound to match: gunshots and engines ring in an alley, boom down a tunnel, slap back off the far side of a square, and stay dry on an open road. Every change glides, so turning a corner sounds like turning a corner. The settings card turns it on or off, sets the strength, picks the sounds it works on (effects and ambience, or everything with music too), turns the distant echoes on or off, and shows what kind of place you're in right now. The reverb and echo are Godot audio effects the mod adds to the end of the game's own sound buses and takes off again when it's turned off. Only your own sound changes, so it works in co-op.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Audio", "World"]
+}

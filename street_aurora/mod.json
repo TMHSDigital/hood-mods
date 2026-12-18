@@ -1,0 +1,12 @@
+{
+	"id": "street_aurora",
+	"name": "Street Aurora",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "The northern lights over the city. At night on the game's clock (20:00 to 05:00) curtains of light fade in over the roofs: green sheets with sharp lower edges and fine rays that rise into violet, folding and drifting slowly across the whole sky, in front of a field of twinkling stars, with a shooting star streaking down every so often. At dawn it all fades out again; join a game at night and it's already up. The settings card picks when it shows (at night, or day and night), the colours (classic green, violet and pink, crimson or ice blue), the brightness, and turns the stars and the shooting stars on or off. It is all one shader on a sky dome that follows your camera, drawn behind the city. Only your own screen changes, so it works in co-op.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "World"]
+}

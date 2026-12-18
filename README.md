@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml)
 
-Thirty-two mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add a thunderstorm on the title screen, a cinematic drone shot when you spawn, a sonar pulse that sweeps the city, fireworks over the roofs, a rush of speed when you go fast, slow motion, new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics, flipping back over and cruise control, stunt ramps, colour grading, rain, light trails, handling presets, a field-of-view setting, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
+Thirty-five mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add a thunderstorm on the title screen, a cinematic drone shot when you spawn, a sonar pulse that sweeps the city, fireworks over the roofs, lightning storms, the northern lights, echoes off the walls, a rush of speed when you go fast, slow motion, new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics, flipping back over and cruise control, stunt ramps, colour grading, rain, light trails, handling presets, a field-of-view setting, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
 
 | Mod | Type | What it adds |
 | --- | --- | --- |
@@ -30,11 +30,14 @@ Thirty-two mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), ma
 | [Street Scan](#street-scan) | Visual | Press a key and a sonar pulse of light sweeps across the whole city. |
 | [Sky Show](#sky-show) | Visual | Fireworks over the city at night, and a key to launch your own. |
 | [Street Rush](#street-rush) | Visual | Speed lines, zoom blur, camera tremble and wind roar when you go fast. |
+| [Street Storm](#street-storm) | Visual | Lightning bolts across the city with thunder, and a key to strike what you look at. |
+| [Street Aurora](#street-aurora) | Visual | The northern lights, stars and shooting stars over the city at night. |
 | [Dash Speedo](#dash-speedo) | Interface | A small speedometer while you drive. |
 | [Street Compass](#street-compass) | Interface | A compass strip that turns with the camera. |
 | [Street Shots](#street-shots) | Interface | A screenshot key that saves PNGs, with the HUD hidden if you like. |
 | [Street Crosshair](#street-crosshair) | Interface | Your own crosshair in the middle of the screen, with a live preview. |
 | [Street Mix](#street-mix) | Audio | A volume slider for each of the game's sound channels, and mute in the background. |
+| [Street Echo](#street-echo) | Audio | Reverb and echoes that change with the walls around you. |
 | [Drip Graffiti](#drip-chrome-and-neon-graffiti) | Visual | A bright, drippy graffiti tag on walls around town. |
 | [Chrome Graffiti](#drip-chrome-and-neon-graffiti) | Visual | The same tag in chrome. |
 | [Neon Graffiti](#drip-chrome-and-neon-graffiti) | Visual | The same tag in glowing neon. |
@@ -60,7 +63,7 @@ Built for HOOD 0.14.38 (mod API 1).
 3. **Copy in the mods you want.** Copy each mod's folder (for example `street_sweeper`) from the download into the mods folder. Copy the whole folder, not just the files inside it.
 4. **Turn them on.** Back in HOOD, open **MODS** and switch the mods on.
 5. **Allow and restart when asked.**
-   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Cruise, Street Ramps, Street Gravity, Bullet Time, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Street Scan, Sky Show, Street Rush, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix) ask for your permission the first time.
+   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Cruise, Street Ramps, Street Gravity, Bullet Time, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Street Scan, Sky Show, Street Rush, Street Storm, Street Aurora, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix, Street Echo) ask for your permission the first time.
    - The graffiti mods change a game image, so the game asks you to restart.
 
 ## The mods
@@ -455,6 +458,32 @@ Feel the speed. Past a starting speed (70 km/h by default) the picture starts to
 - The camera tremble is a few centimetres and the camera is put back exactly when it calms down.
 - Only your own screen changes, so it works in co-op.
 
+### Street Storm
+
+Lightning over the city. Bolts tear down out of the sky around you, from 60 metres to a kilometre away, and hit the roofs and streets they meet. Each one is a fresh branching bolt that flickers through two to four strokes. Every stroke lights the whole city from where it fell, with long shadows, a blue glow where it struck and a flash across the sky. The thunder comes as late as the strike was far: a tearing crack when it's close, a long roll when it's far.
+
+Press the strike key and a bolt comes down on whatever you're looking at.
+
+**Settings:** pick when it storms (**All the time**, **At night**, **When Street Rain's rain falls** or **Only when I press the key**), **How often** (Now and then, Stormy or Violent), the **Strike key**, the **Thunder volume**, and turn **Shadows from the flashes** on or off.
+
+**Good to know:**
+- The default key is **K**. If the game already uses K, it's the first of J, B, H, mouse button 5 or mouse button 4 that the game leaves free. The settings card shows which one it picked.
+- The key works only while you're playing, not in menus. A bolt every second at most.
+- Night is 20:00 to 05:00 on the game's clock. If the mod can't find the clock, "At night" storms go on at any hour.
+- Turn off the shadows if the flashes make your frame rate dip.
+- The storm is only in your own game: it works in co-op, but other players don't see it.
+
+### Street Aurora
+
+The northern lights over the city. At night curtains of light fade in over the roofs: green sheets with sharp lower edges and fine rays that rise into violet, folding and drifting slowly across the whole sky. Behind them is a field of twinkling stars, and every so often a shooting star streaks down. At dawn it all fades out again. Join a game at night and it's already up.
+
+**Settings:** pick when it shows (**At night** or **Day and night**), the **Colours** (Classic green, Violet and pink, Crimson or Ice blue) and the **Brightness**, and turn the **Stars** and **Shooting stars** on or off.
+
+**Good to know:**
+- Night is 20:00 to 05:00 on the game's clock. If the mod can't find the clock, it shows at any hour.
+- It's drawn behind the city, so buildings stand in front of it. By day it's faint against a bright sky.
+- Only your own screen changes, so it works in co-op.
+
 ### Dash Speedo
 
 A small speedometer in a corner of your screen while you drive. It hides when you get out.
@@ -514,6 +543,17 @@ A volume mixer. **MODS > Street Mix** has a slider for every sound channel (audi
 - The background mute won't unmute sound the game muted itself.
 - The card lists the channels that exist when you open it.
 
+### Street Echo
+
+The city's sound bounces off its walls. Four times a second the mod feels out the space around you and shapes a reverb and an echo on the game's sound to match. Gunshots and engines ring in an alley, boom down a tunnel, slap back off the far side of a square, and stay dry on an open road. Every change glides, so turning a corner sounds like turning a corner.
+
+**Settings:** turn **Echo on** or off, set the **Strength**, pick the **Sounds** it works on (effects and ambience, or everything including music), and turn **Echoes off far walls** on or off. The card also shows what kind of place you're in right now (open ground, a street, an alley, or a tunnel or a room).
+
+**Good to know:**
+- It works out the space from 13 invisible rays cast from your view: around you, up and out, and straight up. They read the world and change nothing in it.
+- The effects come off the game's sound when you turn it off.
+- Only your own sound changes, so it works in co-op.
+
 ### Drip, Chrome and Neon Graffiti
 
 All three replace the same community graffiti design with a hand-styled tag. It shows on the walls of the Curb Kings skate shop, the pawn shop and the laundromat, and in the random street graffiti pool.
@@ -537,9 +577,10 @@ Turn on **only one** of the three, because they all replace the same image.
 | Street Ramps | **Yes.** The lobby checks this. | Each player's ramps are only in their own game: other players don't see them. |
 | Street Gravity | **Yes.** The lobby checks this. | The gravity isn't synced: everyone should pick the same gravity as the host. |
 | Bullet Time | **Yes.** The lobby checks this. | It doesn't work in co-op: it only slows time in single player. Turn it off before co-op if others don't have it. |
-| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Street Scan, Street Rush, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
+| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Street Scan, Street Rush, Street Aurora, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
 | Sky Show | No | The fireworks are only in your own game: other players don't see them. |
-| Street Mix | No | It only changes the sound on your own PC. |
+| Street Storm | No | The lightning is only in your own game: other players don't see it. |
+| Street Mix, Street Echo | No | They only change the sound on your own PC. |
 
 ## Troubleshooting
 

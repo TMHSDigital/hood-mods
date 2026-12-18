@@ -1,0 +1,12 @@
+{
+	"id": "street_storm",
+	"name": "Street Storm",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Lightning over the city. Bolts tear down out of the sky around you, from 60 metres to a kilometre away, and hit the roofs and streets they meet. Each is a fresh branching bolt that flickers through two to four strokes, and every stroke lights the whole city from where it fell, with long shadows, a blue glow where it struck and a flash across the sky. The thunder comes as late as the strike was far: a tearing crack when it's close, a long roll when it's far. A key calls a bolt down on whatever you're looking at: K unless the game already uses K; then the first of J, B, H, mouse button 5 or 4 the game leaves free. The settings card picks when it storms (all the time, at night, while Street Rain's rain falls, or only on the key), how often (now and then, stormy or violent), the key, the thunder volume and whether the flashes cast shadows. The bolts, light and thunder are all made in code. The storm is on your screen only: it works in co-op, but the others won't see it.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "World", "Audio"]
+}
