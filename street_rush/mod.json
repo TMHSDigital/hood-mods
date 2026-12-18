@@ -1,0 +1,12 @@
+{
+	"id": "street_rush",
+	"name": "Street Rush",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Feel the speed. Past a starting speed (70 km/h by default) the picture starts to rush: a zoom blur pulls the edges of the screen toward the middle, the colours split a little at the edges, white speed lines streak outward, the corners darken, the camera trembles and a wind roar rises. All of it grows with your speed and fades away as you slow down. It works in any car, and also when you fall or fly fast. The settings card turns the whole thing, the screen effect, the speed lines, the camera tremble and the wind sound on or off, and sets the starting speed (40 to 120 km/h) and the strength. Everything is drawn and made in code; the camera is put back exactly when it calms down. Only your own screen changes, so it works in co-op.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "Vehicles", "Audio"]
+}

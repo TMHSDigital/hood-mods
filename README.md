@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/TMHSDigital/hood-mods/actions/workflows/ci.yml)
 
-Twenty-nine mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add a thunderstorm on the title screen, a cinematic drone shot when you spawn, slow motion, new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics, flipping back over and cruise control, stunt ramps, colour grading, rain, light trails, handling presets, a field-of-view setting, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
+Thirty-two mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), made for the game's built-in mod loader. They add a thunderstorm on the title screen, a cinematic drone shot when you spawn, a sonar pulse that sweeps the city, fireworks over the roofs, a rush of speed when you go fast, slow motion, new guns, your own graffiti, paint jobs you design yourself, car tricks like nitro, hydraulics, flipping back over and cruise control, stunt ramps, colour grading, rain, light trails, handling presets, a field-of-view setting, a speedometer, a compass, a crosshair, a screenshot key and a volume mixer.
 
 | Mod | Type | What it adds |
 | --- | --- | --- |
@@ -27,6 +27,9 @@ Twenty-nine mods for [HOOD](https://store.steampowered.com/app/5165390/HOOD/), m
 | [Street FOV](#street-fov) | Visual | Your own field of view on foot and in a car, with an optional speed kick. |
 | [Title Storm](#title-storm) | Visual | A thunderstorm on the title screen: lightning, thunder, rain and a neon sign. |
 | [Grand Entrance](#grand-entrance) | Visual | A cinematic drone shot that sweeps down from the sky into your eyes when you join a game. |
+| [Street Scan](#street-scan) | Visual | Press a key and a sonar pulse of light sweeps across the whole city. |
+| [Sky Show](#sky-show) | Visual | Fireworks over the city at night, and a key to launch your own. |
+| [Street Rush](#street-rush) | Visual | Speed lines, zoom blur, camera tremble and wind roar when you go fast. |
 | [Dash Speedo](#dash-speedo) | Interface | A small speedometer while you drive. |
 | [Street Compass](#street-compass) | Interface | A compass strip that turns with the camera. |
 | [Street Shots](#street-shots) | Interface | A screenshot key that saves PNGs, with the HUD hidden if you like. |
@@ -57,7 +60,7 @@ Built for HOOD 0.14.38 (mod API 1).
 3. **Copy in the mods you want.** Copy each mod's folder (for example `street_sweeper`) from the download into the mods folder. Copy the whole folder, not just the files inside it.
 4. **Turn them on.** Back in HOOD, open **MODS** and switch the mods on.
 5. **Allow and restart when asked.**
-   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Cruise, Street Ramps, Street Gravity, Bullet Time, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix) ask for your permission the first time.
+   - Mods that run code (Custom Liveries, Custom Graffiti, Street Sweeper, Street Arsenal, Back Alley, Doorman, Street Tune, Street Nitro, Street Hop, Street Flip, Street Cruise, Street Ramps, Street Gravity, Bullet Time, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Street Scan, Sky Show, Street Rush, Dash Speedo, Street Compass, Street Shots, Street Crosshair, Street Mix) ask for your permission the first time.
    - The graffiti mods change a game image, so the game asks you to restart.
 
 ## The mods
@@ -415,6 +418,43 @@ Press any key, click or pad button to skip straight to the landing.
 - If the game switches cameras itself during the shot (you get in a car, a cutscene starts), the shot ends at once.
 - Only your own screen changes.
 
+### Street Scan
+
+Press a key and a sonar pulse sweeps out across the whole city. A ring of light races outward from where you stand, over every street, wall, car and roof it reaches, with a fainter echo ring close behind and a glowing grid traced over every surface in its wake, then fades out in the distance. A sonar ping and its echoes play as it goes.
+
+**Key:** X, unless the game already uses X; then the first of Z, G, N, mouse button 4 or mouse button 5 that the game leaves free. The settings card shows which one it is.
+
+**Settings:** pick the **Key**, the **Colour** (Cyan, Magenta, Amber or Green) and the **Range** (150, 300 or 600 metres), and turn the **Grid lines** and the **Sonar sound** on or off.
+
+**Good to know:**
+- It works while you play (the mouse is captured), on foot or in a car, with a short pause between pulses.
+- Only your own screen changes, so it works in co-op without the others having it.
+- The pulse is drawn by the mod and the ping is made by the mod; no game files or sound files are used.
+
+### Sky Show
+
+Fireworks over the city. At night on the game's clock (20:00 to 05:00), shows go up around you: salvos of rockets climb from the streets with a whistle and a glowing trail, then burst high over the roofs as peonies, tilted rings, golden willows or crackling stars. Each burst lights up the buildings around it in its colour for a moment, and its boom arrives a moment late, as far away as it was. Press the key to launch one 120 metres ahead of you whenever you like.
+
+**Key:** O, unless the game already uses O; then the first of I, T, mouse button 5 or mouse button 4 that the game leaves free.
+
+**Settings:** pick when **Fireworks** go up (at night, day and night, or only when you press the key), the **Show size** (Calm, Festival or Grand finale), the **Launch key** and the **Volume**.
+
+**Good to know:**
+- If the mod can't find the game's clock, night shows go up at any hour.
+- The fireworks are only in your own game: it works in co-op, but the other players don't see them.
+- The rockets, sparks, flashes and sounds are all made by the mod.
+
+### Street Rush
+
+Feel the speed. Past a starting speed (70 km/h by default) the picture starts to rush: a zoom blur pulls the edges of the screen toward the middle, the colours split a little at the edges, white speed lines streak outward, the corners darken, the camera trembles and a wind roar rises. All of it grows with your speed and fades away as you slow down.
+
+**Settings:** turn **Rush when I go fast**, the **Screen effect**, the **Speed lines**, the **Camera tremble** and the **Wind sound** on or off, and set where it **Starts** (40 to 120 km/h) and its **Strength**.
+
+**Good to know:**
+- It goes by how fast your view moves, so it works in any car, and also when you fall or fly fast. A respawn or teleport doesn't count.
+- The camera tremble is a few centimetres and the camera is put back exactly when it calms down.
+- Only your own screen changes, so it works in co-op.
+
 ### Dash Speedo
 
 A small speedometer in a corner of your screen while you drive. It hides when you get out.
@@ -497,7 +537,8 @@ Turn on **only one** of the three, because they all replace the same image.
 | Street Ramps | **Yes.** The lobby checks this. | Each player's ramps are only in their own game: other players don't see them. |
 | Street Gravity | **Yes.** The lobby checks this. | The gravity isn't synced: everyone should pick the same gravity as the host. |
 | Bullet Time | **Yes.** The lobby checks this. | It doesn't work in co-op: it only slows time in single player. Turn it off before co-op if others don't have it. |
-| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
+| Custom Liveries, Custom Graffiti, Street Grade, Street Glow, Street Rain, Street Trails, Street FOV, Title Storm, Grand Entrance, Street Scan, Street Rush, Dash Speedo, Street Compass, Street Shots, Street Crosshair, the graffiti mods | No | They only change your own screen. |
+| Sky Show | No | The fireworks are only in your own game: other players don't see them. |
 | Street Mix | No | It only changes the sound on your own PC. |
 
 ## Troubleshooting

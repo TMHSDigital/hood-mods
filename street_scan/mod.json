@@ -1,0 +1,12 @@
+{
+	"id": "street_scan",
+	"name": "Street Scan",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Press a key and a sonar pulse sweeps out across the whole city. A ring of light races outward from where you stand over every street, wall, car and roof it reaches, with a fainter echo ring behind it and a glowing grid traced over every surface in its wake, then fades out. A sonar ping and its echoes play as it goes. The key is X unless the game already uses X; then it is the first of Z, G, N, mouse button 4 or 5 the game leaves free. The settings card picks the key, the colour (Cyan, Magenta, Amber or Green), the range (150, 300 or 600 metres), and turns the grid lines and the sound on or off. Everything is drawn and made in code. Only your own screen changes, so it works in co-op.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "Audio"]
+}

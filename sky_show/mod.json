@@ -1,0 +1,12 @@
+{
+	"id": "sky_show",
+	"name": "Sky Show",
+	"version": "1.0.0",
+	"author": "TMHSDigital",
+	"description": "Fireworks over the city. At night on the game's clock (20:00 to 05:00), shows go up around you: salvos of rockets climb from the streets 90 to 220 metres away with a whistle and a glowing trail, then burst high over the roofs as peonies, tilted rings, golden willows or crackling stars. Each burst lights up the buildings around it in its colour for a moment, and its boom arrives late, as far away as it was. A key launches one rocket 120 metres ahead of you whenever you like: O unless the game already uses O; then the first of I, T, mouse button 5 or 4 the game leaves free. The settings card picks when shows go up (at night, day and night, or only on the key), the show size (Calm, Festival or Grand finale), the key and the volume. Everything is made in code. The fireworks are on your screen only: it works in co-op, but the others won't see them.",
+	"entry": "main.gd",
+	"kind": "client",
+	"mod_api": 1,
+	"game_version": "0.14.38",
+	"tags": ["Visuals", "World", "Audio"]
+}
